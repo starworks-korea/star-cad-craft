@@ -23,7 +23,9 @@ jobs:
             if [ ! -e "$src" ]; then echo "없음: $from"; continue; fi
             rm -rf "$to"; mkdir -p "$(dirname "$to")"; cp -r "$src" "$to"
           done
-          if git status --porcelain | grep -Ei 'SWCAD_RULES\.md|/rules/|secret|\.env|공군' ; then echo '금지 파일이 들어와 멈춥니다'; exit 1; fi
+          if git status --porcelain | grep -Ei 'secret|\.env|공군' ; then echo '금지 파일이 들어와 멈춥니다'; exit 1; fi
+          # 내용 검사(대표님 12/16): 현대·기아 품번·코드, 보안 자료가 들어오면 커밋하지 않고 멈춤
+          if grep -rIlE '현대|기아|Hyundai|Kia[^a-z]|86511|공군' guides examples 2>/dev/null ; then echo '공개하면 안 되는 내용이 있어 멈춥니다'; exit 1; fi
       - name: 바뀐 것만 커밋
         run: |
           git config user.name 'starworks-sync'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
