@@ -1,0 +1,133 @@
+{
+  "name": "star-cad-craft",
+  "displayName": "Star CAD Craft — Code Modeling",
+  "description": "Model 3D parts as code (.swcad) and see Star CAD Craft redraw them live beside the editor. Works with Claude Code, Codex, Gemini CLI or any AI that edits files.",
+  "version": "0.1.7",
+  "publisher": "starworks-korea",
+  "icon": "media/icon.png",
+  "license": "MIT",
+  "homepage": "https://starworks-korea.github.io/ko/tools.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/starworks-korea/star-cad-craft"
+  },
+  "bugs": {
+    "url": "https://github.com/starworks-korea/star-cad-craft/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "CAD",
+    "3D",
+    "modeling",
+    "code CAD",
+    "AI",
+    "swcad",
+    "Starworks"
+  ],
+  "galleryBanner": {
+    "color": "#1E3A8A",
+    "theme": "dark"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "workspaceContains:**/*.swcad"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "swcad",
+        "aliases": [
+          "Star CAD Craft code",
+          "swcad"
+        ],
+        "extensions": [
+          ".swcad"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "swcad",
+        "scopeName": "source.swcad",
+        "path": "./syntaxes/swcad.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "starCadCraft.open",
+        "title": "%cmd.open%",
+        "icon": "$(preview)",
+        "category": "Star CAD Craft"
+      },
+      {
+        "command": "starCadCraft.run",
+        "title": "%cmd.run%",
+        "category": "Star CAD Craft"
+      },
+      {
+        "command": "starCadCraft.newModel",
+        "title": "%cmd.newModel%",
+        "category": "Star CAD Craft"
+      },
+      {
+        "command": "starCadCraft.guides",
+        "title": "%cmd.guides%",
+        "category": "Star CAD Craft"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "starCadCraft.open",
+          "when": "resourceExtname == .swcad",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Star CAD Craft",
+      "properties": {
+        "starCadCraft.url": {
+          "type": "string",
+          "default": "https://starworks-korea.github.io/tools/cadpro/index.html",
+          "description": "%cfg.url%"
+        },
+        "starCadCraft.writeResults": {
+          "type": "boolean",
+          "default": true,
+          "description": "%cfg.writeResults%"
+        },
+        "starCadCraft.writeGuides": {
+          "type": "boolean",
+          "default": true,
+          "description": "%cfg.writeGuides%"
+        },
+        "starCadCraft.autoOpen": {
+          "type": "boolean",
+          "default": true,
+          "description": "%cfg.autoOpen%"
+        },
+        "starCadCraft.runTimeout": {
+          "type": "number",
+          "default": 300,
+          "minimum": 30,
+          "description": "Seconds to wait for the 3D view before writing status \"timeout\" to the result file. / 3D 창 답을 기다리는 초(넘으면 결과 파일에 timeout)."
+        }
+      }
+    }
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": false
+  }
+}

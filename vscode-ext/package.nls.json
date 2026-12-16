@@ -1,0 +1,10 @@
+{
+  "cmd.open": "Open 3D View",
+  "cmd.run": "Run This File",
+  "cmd.newModel": "New Model File",
+  "cmd.guides": "Write AI Guide Files (CLAUDE.md / AGENTS.md / GEMINI.md)",
+  "cfg.url": "Address of the Star CAD Craft web CAD shown in the 3D view.",
+  "cfg.writeResults": "Write <name>.result.json and <name>.png next to the .swcad file after each run (for AI agents).",
+  "cfg.writeGuides": "Write SWCAD_GUIDE.md, SWCAD_RULES.md and a marked section in CLAUDE.md / AGENTS.md / GEMINI.md / .github/copilot-instructions.md so AI agents learn the syntax on their own.",
+  "cfg.autoOpen": "Open the 3D view by itself when a .swcad file is saved (also when an AI agent writes it)."
+}

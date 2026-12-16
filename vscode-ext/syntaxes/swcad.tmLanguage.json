@@ -1,0 +1,9 @@
+{ "scopeName": "source.swcad", "name": "swcad", "patterns": [
+  { "match": "(#|//).*$", "name": "comment.line.swcad" },
+  { "match": "^\\s*(let|for|to|step|repeat|as|end)\\b", "name": "keyword.control.swcad" },
+  { "match": "\\b(to|step|as)\\b", "name": "keyword.control.swcad" },
+  { "begin": "\\{", "end": "\\}", "name": "meta.embedded.expression.swcad", "patterns": [{ "match": "\\b(sin|cos|tan|asin|acos|atan|atan2|sqrt|abs|min|max|round|floor|ceil|pow|hypot|pi)\\b", "name": "support.function.swcad" }, { "match": "-?\\d+(\\.\\d+)?", "name": "constant.numeric.swcad" }] },
+  { "match": "^\\s*([A-Za-z_가-힣][A-Za-z0-9_가-힣]*)", "captures": { "1": { "name": "entity.name.function.swcad" } } },
+  { "match": "\\b([A-Za-z_가-힣]+)(?==)", "name": "variable.parameter.swcad" },
+  { "match": "-?\\d+(\\.\\d+)?", "name": "constant.numeric.swcad" }
+] }

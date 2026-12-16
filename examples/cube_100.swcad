@@ -1,0 +1,11 @@
+# 해석 검토용 100x100x100 정육면체 (조립 상태) — 2026-12-16
+let L = 100
+new product
+newpart enter
+sketch xy
+rect 0,0 {L},{L}
+pad length={L}
+back
+view iso
+help
+

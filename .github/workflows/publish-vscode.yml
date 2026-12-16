@@ -1,0 +1,26 @@
+# VS Code 확장 Star CAD Craft 자동 게시 — main 가지에 vscode-ext/ 를 바꿔 올리면
+# 확장을 묶어(vsix) 마켓에 게시합니다. 이미 게시된 판 번호면 건너뜁니다.
+# 한 번만 필요: 저장소 Settings > Secrets and variables > Actions 에 VSCE_PAT (마켓 게시 토큰)
+name: publish-vscode-extension
+on:
+  push:
+    branches: [main]
+    paths: ['vscode-ext/**', '.github/workflows/publish-vscode.yml']
+  workflow_dispatch:
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: vscode-ext } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Package
+        run: npx -y @vscode/vsce@3 package --no-dependencies
+      - uses: actions/upload-artifact@v4
+        with: { name: vsix, path: vscode-ext/*.vsix }
+      - name: Publish to Marketplace
+        env: { VSCE_PAT: '${{ secrets.VSCE_PAT }}' }
+        run: |
+          if [ -z "$VSCE_PAT" ]; then echo "VSCE_PAT 가 없어 게시는 건너뜁니다 (vsix 는 Artifacts 에 있음)"; exit 0; fi
+          npx -y @vscode/vsce@3 publish --no-dependencies --skip-duplicate -i *.vsix -p "$VSCE_PAT"

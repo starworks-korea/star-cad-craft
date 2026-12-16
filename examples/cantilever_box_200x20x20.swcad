@@ -1,0 +1,13 @@
+# FEM 예제 — 조립 창에서 박스(외팔보) 200 x 20 x 20 mm — 2026-12-16
+# FEM example
+let L = 200
+let B = 20
+let H = 20
+new product
+newpart enter
+sketch xy
+rect 0,0 {L},{B}
+pad length={H}
+back
+view iso
+help
