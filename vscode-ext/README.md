@@ -2,7 +2,7 @@
 
 **Model 3D parts as code and watch them redraw live.** / **3D 모델을 코드로 쓰고, 저장하는 순간 옆 화면에서 다시 그려집니다.**
 
-Star CAD Craft (스타 CAD 크래프트) is a browser CAD by STARWORKS with a Rust/WebAssembly engine.
+Star CAD Craft (스타 CAD 크래프트) is an AI-connected CAE system by STARWORKS (physics analysis of robots and products, robot control from the results, deformation and motion you can see; Rust/WebAssembly engine).
 This extension opens it beside your editor. Every time a `.swcad` file is saved — by you or by an AI agent such as **Claude Code, OpenAI Codex, Gemini CLI or Cline** — the model is rebuilt from the top.
 
 ## How it works / 쓰는 법
