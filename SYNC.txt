@@ -3,3 +3,4 @@
 # 여기 적힌 것만 따라옴. 설계 지침 원문(SWCAD_RULES·ext/ai/rules)·보안 자료는 넣지 말 것.
 tools/cadpro/ext/ai/modules          guides/modules
 self:vscode-ext/media/guide.md       guides/SWCAD_GUIDE.md
+tools/cadpro/ext/ai/rules             guides/design-rules
