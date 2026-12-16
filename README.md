@@ -38,7 +38,7 @@ Units: mm and degrees. Full syntax and command list: [`guides/SWCAD_GUIDE.md`](g
 vscode-ext/     VS Code extension source (publisher: starworks-korea, id: star-cad-craft)
 guides/         AI guide (syntax, commands, agent loop)
 examples/       .swcad examples
-.github/        auto-publish to the VS Code Marketplace (needs VSCE_PAT secret)
+.github/        auto-publish to the VS Code Marketplace (needs VSCE_PAT secret) + hourly sync of guides/ from the CAD source (SYNC.txt)
 ```
 
 ## Roadmap / 다음 단계

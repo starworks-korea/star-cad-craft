@@ -1,0 +1,33 @@
+# 원본 자동 맞춤 — 스타웍스 홈페이지 저장소(CAD 원본)에서 SYNC.txt 목록만 가져와 커밋. 비밀값 필요 없음.
+# 1시간마다 + 수동(Actions > sync > Run workflow). 설계 지침 원문·품번 규칙·보안 자료는 목록에 없고, 금지 이름이 보이면 멈춤.
+# vscode-ext/ 는 이 저장소가 원본(여기서 고침). guides/SWCAD_GUIDE.md 는 vscode-ext/media/guide.md 와 같게 맞춤.
+name: sync
+on:
+  schedule: [{ cron: '17 * * * *' }]
+  workflow_dispatch: {}
+  push: { branches: [main], paths: ['vscode-ext/media/guide.md', 'SYNC.txt', '.github/workflows/sync.yml'] }
+permissions: { contents: write }
+concurrency: { group: sync, cancel-in-progress: false }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 원본 받기
+        run: git clone --depth 1 https://github.com/starworks-korea/starworks-korea.github.io.git /tmp/src
+      - name: 목록대로 복사
+        run: |
+          set -e
+          grep -v '^\s*#' SYNC.txt | grep -v '^\s*$' | while read -r from to; do
+            case "$from" in self:*) src="${from#self:}";; *) src="/tmp/src/$from";; esac
+            if [ ! -e "$src" ]; then echo "없음: $from"; continue; fi
+            rm -rf "$to"; mkdir -p "$(dirname "$to")"; cp -r "$src" "$to"
+          done
+          if git status --porcelain | grep -Ei 'SWCAD_RULES\.md|/rules/|secret|\.env|공군' ; then echo '금지 파일이 들어와 멈춥니다'; exit 1; fi
+      - name: 바뀐 것만 커밋
+        run: |
+          git config user.name 'starworks-sync'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo '바뀐 것 없음'; exit 0; fi
+          git commit -m "원본 맞춤 (starworks-korea.github.io $(git -C /tmp/src log -1 --format=%h))"
+          git push
