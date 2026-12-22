@@ -3,10 +3,10 @@
 **Model 3D parts as code, and let your AI agent drive the CAD.**
 **3D 모델을 코드로 쓰고, AI 에이전트가 CAD를 직접 다루게 합니다.**
 
-Star CAD Craft is a browser CAD by [STARWORKS](https://starworks-korea.github.io/) with a Rust/WebAssembly engine and CATIA-like workbenches (Part Design, Sketcher, GSD, Assembly, Drafting, Robot, FEM).
+Star CAD Craft is an AI-connected **CAE** system by [STARWORKS](https://starworks-korea.github.io/): it analyzes the physics of robots and products, drives the robot from the results, and shows how the product deforms and moves. Scan comparison, inspection, structural / flow / EM / composite analysis and robot control live in one browser app (Rust/WebAssembly engine; workbenches Part Design, Sketcher, GSD, Assembly, Drafting, Robot, FEM, Flow, Scan).
 This repository holds the open parts that connect it to editors and AI tools: the VS Code extension, the AI guide and examples.
 
-스타 CAD 크래프트는 스타웍스가 만든 브라우저 CAD입니다(Rust/WebAssembly 엔진, CATIA 방식 작업대).
+스타 CAD 크래프트는 로봇과 제품의 물리를 해석하고, 그 결과로 로봇을 직접 제어하며, 제품의 변형과 움직임을 눈으로 확인하는 AI 연동 **CAE** 시스템입니다(스캔 비교·검사·구조/유동/전자기장/복합소재 해석·로봇 제어, Rust/WebAssembly 엔진).
 이 저장소에는 편집기·AI 연동용 공개 부분(VS Code 확장, AI 안내서, 예제)이 있습니다.
 
 - Web CAD / 웹에서 바로 쓰기: https://starworks-korea.github.io/ko/tools.html
