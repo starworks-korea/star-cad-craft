@@ -128,7 +128,7 @@ async function runCurrent(force) {
         try { await vscode.workspace.fs.writeFile(vscode.Uri.file(u.fsPath.replace(/\.swcad$/i, '') + '.result.json'), enc(JSON.stringify(r, null, 2))); } catch (e) {} }
       out.appendLine(new Date().toLocaleTimeString() + ' ' + path.basename(u.fsPath) + ' TIMEOUT'); }, lim); }
   status.text = '$(sync~spin) Star CAD'; status.tooltip = 'Running ' + path.basename(current.fsPath);
-  post({ op: 'run', name: path.basename(current.fsPath), text, seq: pending.seq });
+  post({ op: 'run', name: path.basename(current.fsPath), text, seq: pending.seq, force: !!force });   // 0.1.8: force = 처음부터(이 파일 실행 명령), 아니면 CAD 가 바뀐 줄부터 이어서
   askGuide();
 }
 
@@ -144,10 +144,11 @@ function folderOf(u) {
 
 async function onMsg(m) {
   if (!m || m.sw !== 'swcad') return;
-  if (m.op === 'ready') { ready = true; out.appendLine('CAD ready ' + (m.ver || '')); post({ op: 'caps', pcsolve: 1 }); if (current && !autoPicked) schedule(0, true); else askGuide(); return; }
+  if (m.op === 'ready') { ready = true; out.appendLine('CAD ready ' + (m.ver || '')); post({ op: 'caps', pcsolve: 1, save: 1 }); if (current && !autoPicked) schedule(0, true); else askGuide(); return; }
   if (m.op === 'guide') { await writeGuides(m.guide, m.rules); return; }
   if (m.op === 'copy') { try { await vscode.env.clipboard.writeText(String(m.text || '')); vscode.window.setStatusBarMessage(L('커맨드 터미널 글을 복사했습니다', 'Copied Command Terminal text'), 2500); } catch (e) {} return; }
   if (m.op === 'append') { await appendLines(m); return; }
+  if (m.op === 'save') { await saveResult(m); return; }   // 0.1.8: 해석 결과·명령으로 저장한 파일 → .swcad 옆 <이름>_results/
   if (m.op === 'pcsolve') {   // CAD 해석 → PC 포트란 솔버 (없으면 한 번 설치) → 결과 .frd 를 CAD 로
     const id = m.id, say = t => { status.text = '$(sync~spin) ' + t; out.appendLine(t); post({ op: 'pcsolve-status', id, text: t }); };
     const r = await require('./pcsolve.js').solve({ name: m.name || 'model.inp', text: m.text || '' }, { say });
@@ -178,6 +179,24 @@ async function onMsg(m) {
     status.tooltip = r.ok ? `${path.basename(uri.fsPath)}: ${(r.lines || []).length} commands, ${secs} s` : `${path.basename(uri.fsPath)}: ${r.error && r.error.msg}`;
     out.appendLine(`${new Date().toLocaleTimeString()} ${path.basename(uri.fsPath)} ${r.ok ? 'OK' : 'ERR line ' + (r.error && r.error.line) + ': ' + (r.error && r.error.msg)} (${secs} s)`);
   }
+}
+
+// 0.1.8 (12/25 대표님 "결과를 텍스트 파일로 확인할 수 있게"): 웹뷰 틀 안 브라우저 내려받기는 ~/Downloads 로 가고 AI 가 찾기 어려움
+// → CAD 가 보낸 파일을 지금 .swcad 와 같은 폴더의 <이름>_results/ 에 바로 쓰고 경로를 돌려줌(그 경로가 result.json → out 에 들어감)
+async function saveResult(m) {
+  const reply = o => post(Object.assign({ op: 'saved', id: m.id }, o));
+  try {
+    const safe = s => String(s || '').replace(/[\\/:*?"<>|]+/g, '_').replace(/^\.+/, '').slice(0, 160);
+    const name = safe(m.name), dir = safe(m.dir) || 'results';
+    if (!name) return reply({ err: 'no file name' });
+    const base = current ? vscode.Uri.file(path.dirname(current.fsPath)) : folderOf(null);
+    if (!base) return reply({ err: 'no folder open' });
+    const d = vscode.Uri.joinPath(base, dir); await vscode.workspace.fs.createDirectory(d);
+    const u = vscode.Uri.joinPath(d, name);
+    await vscode.workspace.fs.writeFile(u, m.text != null ? enc(String(m.text)) : Buffer.from(String(m.b64 || ''), 'base64'));
+    out.appendLine(`${new Date().toLocaleTimeString()} result file ${u.fsPath}`);
+    reply({ path: u.fsPath });
+  } catch (e) { reply({ err: String(e && e.message || e) }); }
 }
 
 // 화면 → 코드: CAD 에서 메뉴·단추·터미널로 한 작업을 지금 .swcad 끝에 붙이고 저장 (12/16 대표님 "양방향")
@@ -220,7 +239,8 @@ const VS_HEAD = `## You are in VS Code with the Star CAD Craft extension — rea
 - Save a \`.swcad\` file and the extension opens the Star CAD 3D view by itself and re-runs the file. Then read \`<name>.result.json\`: "opening"/"running" → wait 3 s and read again; "done" → real result.
 - If there is still no "done" after about 60 s, ask the user to click **Star CAD** in the status bar (bottom left) or run "Star CAD Craft: Open 3D View", then wait.
 - **Do everything inside the .swcad with CAD commands** — modeling, assembly, analysis (\`fem …\`) and robot (\`robot …\`). The user wants to watch it happen in the 3D view. **Never write your own mesher or solver** (Fortran, Python, …) and never compute results outside the CAD.
-- Analysis order in a file: model → \`fem add\` → \`fem material\` → \`fem size\` → \`fem mesh\` → \`fem fix\` → \`fem force\`/\`fem pressure\` → \`fem solve\` → \`fem result\`. Results come back in result.json → \`fem\` (max Mises, max displacement).
+- Analysis order in a file: model → \`fem add\` → \`fem material\` → \`fem size\` → \`fem mesh\` → \`fem fix\` → \`fem force\`/\`fem pressure\` → \`fem solve\` → \`fem result\`. Results come back in result.json → \`fem\` (max Mises / max displacement with node and x,y,z, ux/uy/uz ranges) and \`out\`; the files (summary.json, nodes.csv, .inp, .vtu, videos) are written to the folder \`<name>_results/\` next to the .swcad. Read them as text, or use \`result read <name>\`.
+- Runs continue: if the lines that already ran are unchanged, only the new lines run (append new lines at the end; do not edit earlier lines). Only analysis lines changed → the model is kept and only the analysis re-runs. A \`#@full\` line or the command "Star CAD Craft: Run" redraws from the start.
 `;
 let BUNDLED = null;
 async function bundled() {
