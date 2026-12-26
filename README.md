@@ -10,6 +10,7 @@ This repository holds the open parts that connect it to editors and AI tools: th
 이 저장소에는 편집기·AI 연동용 공개 부분(VS Code 확장, AI 안내서, 예제)이 있습니다.
 
 - Web CAD / 웹에서 바로 쓰기: https://starworks-korea.github.io/ko/tools.html
+- CAE solvers inside an AI chat / AI 대화 안에서 솔버 돌리기: [`cae-skill/`](cae-skill/) (programs only, own terms / 실행 파일만, 별도 사용 조건)
 
 ## Use it with / 함께 쓰는 도구
 | Tool | How |

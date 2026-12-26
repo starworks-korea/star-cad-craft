@@ -1,0 +1,35 @@
+# Starworks CAE skill for AI chats / 스타웍스 해석 스킬
+
+Run Starworks solvers inside an AI chat: heat transfer and resin cure, composite laminate damage, RTM/infusion filling, nonlinear structure, explicit dynamics and more. The AI uses the bundled programs and material cards, not its own code.
+
+AI 대화 안에서 스타웍스 솔버를 돌립니다. 열전달·수지 경화, 복합재 적층판 손상, RTM·인퓨전 수지 채움, 비선형 구조, 양해법 등. AI 는 자기가 짠 코드가 아니라 꾸러미 안의 솔버와 소재 카드로 풉니다.
+
+## Install / 설치 (한 번)
+1. Download / 받기: [starworks-cae-0.4.0.zip](https://github.com/starworks-korea/star-cad-craft/raw/main/cae-skill/starworks-cae-0.4.0.zip) (12 MB, do not unzip / 압축 풀지 않음)
+2. claude.ai → Settings → turn on "Code execution and file creation" / 설정에서 「코드 실행 및 파일 만들기」 켜기
+3. Settings → Skills → Upload skill → choose the zip / 설정 「스킬」에서 「스킬 올리기」로 파일 올리기
+
+## Use / 쓰기
+In a new chat / 새 대화에서:
+- `starworks-cae 로 열전달 예제 nafems-t3 를 풀고 그림으로 보여줘`
+- `복합소재 적층판 인장 해석해줘`
+
+## What is inside / 들어 있는 것
+- Solver programs for Linux x86-64 (they run in the AI's cloud sandbox; nothing is installed on your computer) / 리눅스용 솔버 실행 파일(AI 쪽 클라우드에서 돕니다. 내 컴퓨터에 설치하는 것은 없습니다)
+- Material cards (representative values from standards, handbooks and papers, or stated assumptions), input guides, examples / 소재 카드(규격·핸드북·논문 대표값 또는 가정값), 입력 안내, 예제
+- Source code is not included / 소스 코드는 들어 있지 않습니다
+
+## Limits / 한계
+- Works where the AI can run Linux programs (claude.ai web chats). Not on macOS local sessions or Gemini. / AI 가 리눅스 프로그램을 돌릴 수 있는 곳(claude.ai 웹 대화)에서 됩니다. 맥 로컬 실행·Gemini 는 안 됩니다.
+- No STEP/STL import yet: simple shapes by dimensions, or an existing mesh. / 아직 STEP·STL 을 읽지 못합니다. 치수로 말하는 단순 형상이나 이미 있는 격자로 풉니다.
+
+## Verification / 검증
+Results are computed values that no person has checked. Need an analysis verified? Starworks compares it with physical tests and corrects the model (paid).
+이 꾸러미가 내는 값은 사람이 확인하지 않은 계산값입니다. 해석에 대한 검증이 필요하신가요? ㈜스타웍스가 실물 시험과 비교해 검증하고 해석을 고쳐 드립니다(유료).
+→ https://starworks-korea.github.io/ko/contact.html
+
+## Terms / 사용 조건
+This folder is **not** under the repository's MIT licence. See `TERMS.md` inside the zip: free for your own direct use; redistribution, bundling into products and paid analysis services need an agreement with Starworks; no reverse engineering; no warranty.
+이 폴더는 저장소의 MIT 라이선스가 아닙니다. 압축 파일 안 `TERMS.md` 를 따릅니다. 직접 쓰는 것은 무료, 다시 나눠 주기·제품에 넣기·돈 받는 해석 서비스는 ㈜스타웍스와 협의, 역분석 금지, 무보증.
+
+Check / 확인: `sha256sum -c SHA256SUMS.txt`
