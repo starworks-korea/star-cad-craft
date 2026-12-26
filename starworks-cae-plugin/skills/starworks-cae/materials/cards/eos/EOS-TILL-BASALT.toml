@@ -1,0 +1,29 @@
+id = "EOS-TILL-BASALT"
+name = "현무암 — Tillotson"
+model = "SW_060"
+units = "SI"
+status = "문헌값"
+confidential = false
+
+[params]
+RO = 2700.0
+SA = 0.5
+SB = 1.5
+A = 26700000000.0
+B = 26700000000.0
+ESUB0 = 487000000.0
+ALPHA = 5.0
+BETA = 5.0
+EIV = 4720000.0
+ECV = 18200000.0
+E0 = 0.0
+V0 = 1.0
+
+[source]
+kind = "문헌"
+refs = ["Benz1999", "Tillotson1962"]
+note = "값은 공개 문헌 표의 대표값을 옮겨 적은 것 — 원문 표와 한 번 대조할 것(대조 전 status 문헌값·검토 전)."
+condition = "처음 상태 e=0"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

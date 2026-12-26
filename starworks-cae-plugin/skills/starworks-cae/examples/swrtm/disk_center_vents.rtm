@@ -1,0 +1,8 @@
+rtm big
+mesh disk r=200 n=60
+thick 3
+perm k1=4e-11 k2=2e-11
+resin mu=0.2
+inlet x=0 y=0 r=8 p=4
+vent x=200 y=0 p=1
+vent x=-200 y=0 p=1

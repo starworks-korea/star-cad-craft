@@ -1,0 +1,20 @@
+id = "EM-EPOXY"
+name = "에폭시 (경화) — 유전체"
+model = "SW_030"
+units = "SI"
+status = "문헌값"
+confidential = false
+
+[params]
+EPSR = 3.6
+SIGMA = 1e-13
+MUR = 1.0
+
+[source]
+kind = "문헌"
+refs = ["vonHippel1954"]
+note = "3.4~4.0 (저주파·정전기 값)"
+condition = "20 ℃"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

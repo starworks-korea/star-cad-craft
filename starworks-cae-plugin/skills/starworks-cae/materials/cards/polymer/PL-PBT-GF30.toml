@@ -1,0 +1,47 @@
+id = "PL-PBT-GF30"
+name = "PBT 유리섬유 30 %"
+model = "MAT_024"
+units = "mm-t-s-N-MPa"
+status = "문헌값"
+confidential = false
+
+[params]
+RO = 1.5299999999999999e-9
+E = 10000.0
+PR = 0.35
+SIGY = 135.0
+ETAN = 200.0
+FAIL = 0.025
+
+[thermal]
+TC = 0.29
+HC = 1500.0
+
+[expansion]
+ALPHA = 2.9999999999999997e-5
+
+[props]
+RM = 135.0
+A = 2.5
+HDT = 205.0
+
+[contact]
+FS = 0.3
+FD = 0.25
+
+[damping]
+ZETA = 0.05
+
+[cad]
+category = "플라스틱"
+alias = ["PBT-GF30"]
+
+[source]
+kind = "문헌"
+refs = ["Osswald2006", "Domininghaus2012"]
+estimated = ["ETAN", "FAIL", "FS", "FD", "ZETA"]
+note = "취성: FAIL = 파단 연신을 소성 변형률 한계로 둔 추정. 대표값(여러 등급 범위의 가운데) [Osswald2006][Domininghaus2012] — 같은 이름도 등급·습도·온도·성형 방향에 따라 ±30% 다름, 해석 전 실제 등급 TDS 로 바꿀 것(스킬 sojae-mulseong-fit). ETAN = E/50 은 추정(항복 뒤 거의 평평). SIGY = 인장 항복(취성은 파단) 강도. HDT(℃, 1.8 MPa) 참고. 마찰 FS·FD·감쇠 ZETA 는 가정(윤활 접촉·사용 응력 수준 대표값). "
+condition = "실온 23 ℃, 준정적"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"

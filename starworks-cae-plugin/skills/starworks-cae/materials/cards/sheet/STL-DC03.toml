@@ -1,0 +1,58 @@
+id = "STL-DC03"
+name = "냉연 강판 DC03 (≈ SPCD) 판재"
+model = "MAT_036"
+units = "mm-t-s-N-MPa"
+status = "규격값"
+confidential = false
+
+[params]
+RO = 7.85e-9
+E = 206000.0
+PR = 0.3
+M = 6.0
+R00 = 1.1
+R45 = 0.91
+R90 = 1.3
+HR = 3.0
+
+[curve.LCID]
+eps = [0.0, 0.002, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 0.8, 1.0]
+sig = [200.0, 214.4579, 247.9283, 271.8025, 312.0527, 348.8643, 372.9523, 391.2181, 418.6755, 456.2554, 493.9599, 512.9724]
+
+[curve.FLD]
+e2 = [-0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3]
+e1 = [0.5647, 0.4647, 0.3647, 0.2647, 0.3011, 0.3375, 0.3739]
+
+[thermal]
+TC = 50.0
+HC = 470.0
+
+[expansion]
+ALPHA = 1.2e-5
+
+[props]
+RM = 320.0
+A = 34.0
+N = 0.17
+K = 512.6
+
+[contact]
+FS = 0.12
+FD = 0.096
+
+[damping]
+ZETA = 0.02
+
+[cad]
+category = "판재"
+alias = ["SPCD"]
+
+[source]
+kind = "규격"
+refs = ["EN10130"]
+estimated = ["SIGY", "N", "R00", "R45", "curve.LCID", "M", "curve.FLD", "FS", "FD", "ZETA"]
+note = "DC03 은 n 규정이 없어 n 0.17 은 가정. 경화 곡선은 추정: n 에서 Hollomon K = Rm·(e/n)^n (목 조건 Considère), Swift σ = K(ε0+εp)^n, ε0 = (SIGY/K)^(1/n) 로 SIGY 에서 시작. K = 513 MPa, n = 0.17. M = 6 는 Barlat 지수 관례값(BCC 6, FCC 8) [Barlat1989]. FLD 는 Keeler–Brazier 식 추정 [Keeler1977]: t = 1.0 mm 기준 FLC0 = (23.3 + 14.13 t)·n/0.21 % → 로그 0.265, 두께가 다르면 다시 계산. 모양은 왼쪽 e1 = FLC0 − e2, 오른쪽 기울기 tan20°. 마찰 FS·FD·감쇠 ZETA 는 가정(윤활 접촉·사용 응력 수준 대표값). "
+condition = "실온, 준정적, 압연 방향 0° 기준"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"

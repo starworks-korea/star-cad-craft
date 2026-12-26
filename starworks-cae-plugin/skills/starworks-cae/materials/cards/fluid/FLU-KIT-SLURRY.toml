@@ -1,0 +1,25 @@
+id = "FLU-KIT-SLURRY"
+name = "KIT 수계 음극 슬러리 43 wt% — Cross"
+model = "SW_010"
+units = "SI"
+status = "검토 전"
+confidential = false
+
+[params]
+RHO = 1310.0
+SIGMA = 0.066
+THETA = 60.0
+LAW = "CROSS"
+ETA0 = 76.39
+ETAINF = 0.04
+LAMBDA = 4.603
+N = 0.626
+SHIFT = "NONE"
+
+[source]
+refs = ["Hoffmann2023"]
+note = "점도 4상수·σ 는 Hoffmann 외(2023) 공개 논문값(11/16 작업 L01). 접촉각 60° 와 밀도는 coatflow 기본값 — 원문 대조 필요."
+condition = "25 ℃"
+
+[history]
+"2026-12-16" = "coatflow Resin kit_slurry 에서 옮김"

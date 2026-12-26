@@ -1,0 +1,22 @@
+id = "EM-BRASS"
+name = "황동 C26000"
+model = "SW_030"
+units = "SI"
+status = "문헌값"
+confidential = false
+
+[params]
+EPSR = 1.0
+SIGMA = 16000000.0
+MUR = 1.0
+ALPHA_R = 0.0015
+TREF = 293.15
+
+[source]
+kind = "문헌"
+refs = ["ASMHandbook2"]
+note = "28 % IACS."
+condition = "20 ℃"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

@@ -1,0 +1,33 @@
+id = "RVE-GFRP-EGLASS-EPOXY-UD60"
+name = "유리/에폭시 UD Vf 0.60 — 단위 셀 계산값"
+model = "MAT_002"
+units = "mm-t-s-N-MPa"
+status = "계산값"
+confidential = false
+
+[params]
+RO = 2.0102e-9
+EA = 44871.5
+EB = 12453.3
+EC = 12484.4
+PRBA = 0.07334
+PRCA = 0.07346
+PRCB = 0.39397
+GAB = 4557.4
+GBC = 4439.6
+GCA = 4571.5
+
+[expansion]
+# a·b·c 방향 (R17 *MAT_ADD_THERMAL_EXPANSION 의 LCID·LCIDY·LCIDZ 에 상수 곡선 × MULT·MULTY·MULTZ 로 넣음)
+ALPHA = 6.7808e-6
+ALPHA_B = 2.7518e-5
+ALPHA_C = 2.7393e-5
+
+[source]
+kind = "가정"
+refs = ["Xia2003", "Hill1963", "Levin1967"]
+note = "계산: swrve 단위 셀 균질화(주기 경계, UD Hex 배치 단면 80×139 칸, 전체 Vf 0.6002). 구성재 카드 FIB-EGLASS + MTX-EPOXY-GENERIC. 가정: 열팽창 α 는 카드에 없어 교재 범위 대표값(E-glass 5.0e-6, 에폭시 5.5e-5 1/K). 수지 카드도 가정값. 셀 정의 materials/composite/rve/RVE-GFRP-EGLASS-EPOXY-UD60.toml."
+condition = "실온, 선형 탄성, 완전 접착, 공극 없음"
+
+[history]
+"2026-12-26" = "swrve 로 계산 (LS-DYNA 입력·출력 스레드)"

@@ -1,0 +1,22 @@
+id = "EM-CU-ANNEALED"
+name = "구리 (풀림, 100 % IACS)"
+model = "SW_030"
+units = "SI"
+status = "규격값"
+confidential = false
+
+[params]
+EPSR = 1.0
+SIGMA = 58000000.0
+MUR = 0.999994
+ALPHA_R = 0.00393
+TREF = 293.15
+
+[source]
+kind = "규격"
+refs = ["IEC60028"]
+note = "IACS 기준 1/58 Ω·mm²/m → 5.80e7 S/m, 온도 계수 0.00393/K."
+condition = "20 ℃"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

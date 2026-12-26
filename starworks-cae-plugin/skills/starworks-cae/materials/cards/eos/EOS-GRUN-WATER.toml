@@ -1,0 +1,26 @@
+id = "EOS-GRUN-WATER"
+name = "물 — Grüneisen 충격 EOS (3차 Us–up)"
+model = "EOS_004"
+units = "SI"
+status = "문헌값"
+confidential = false
+
+[params]
+RO = 1000.0
+C = 1480.0
+S1 = 2.56
+S2 = -1.986
+S3 = 0.2268
+GAMMAO = 0.4934
+A = 1.3937
+E0 = 0.0
+V0 = 1.0
+
+[source]
+kind = "문헌"
+refs = ["Steinberg1987"]
+note = "값은 공개 문헌 표의 대표값을 옮겨 적은 것 — 원문 표와 한 번 대조할 것(대조 전 status 문헌값·검토 전). 수중 폭발·수충격(하이드로다이내믹 램)에서 흔히 쓰는 조합."
+condition = "20 ℃ 근처"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

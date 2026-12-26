@@ -1,0 +1,33 @@
+id = "RVE-GFRP-EGLASS-EPOXY-PW"
+name = "유리/에폭시 평직 — 단위 셀 계산값(실 Vf 0.72)"
+model = "MAT_002"
+units = "mm-t-s-N-MPa"
+status = "계산값"
+confidential = false
+
+[params]
+RO = 1.8102e-9
+EA = 21828.1
+EB = 21828.1
+EC = 9900.0
+PRBA = 0.16251
+PRCA = 0.16101
+PRCB = 0.16101
+GAB = 4308.3
+GBC = 3002.1
+GCA = 3002.1
+
+[expansion]
+# a·b·c 방향 (R17 *MAT_ADD_THERMAL_EXPANSION 의 LCID·LCIDY·LCIDZ 에 상수 곡선 × MULT·MULTY·MULTZ 로 넣음)
+ALPHA = 1.4213e-5
+ALPHA_B = 1.4213e-5
+ALPHA_C = 4.3951e-5
+
+[source]
+kind = "가정"
+refs = ["Xia2003", "Hill1963", "Levin1967"]
+note = "계산: swrve 단위 셀 균질화(주기 경계, 평직 셀 48×48×16 칸, a=1 w=0.9 t=0.15 h=0.32, 실 Vf 0.72, 굴곡 각 1° 칸, 전체 Vf 0.4520). 구성재 카드 FIB-EGLASS + MTX-EPOXY-GENERIC. 가정: 평직 모양은 가정(실 간격 a 당 폭 0.9a·두께 0.15a·셀 두께 0.32a, 타원 단면, 코사인 굴곡), 실 안 Vf 0.72 가정. 열팽창 α 는 교재 범위 대표값. 셀 정의 materials/composite/rve/RVE-GFRP-EGLASS-EPOXY-PW.toml."
+condition = "실온, 선형 탄성, 완전 접착, 공극 없음"
+
+[history]
+"2026-12-26" = "swrve 로 계산 (LS-DYNA 입력·출력 스레드)"

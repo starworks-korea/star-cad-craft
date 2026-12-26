@@ -1,0 +1,25 @@
+id = "EOS-IDEAL-AIR"
+name = "공기 — 이상 기체 EOS_012"
+model = "EOS_012"
+units = "SI"
+status = "교재값"
+confidential = false
+
+[params]
+RO = 1.225
+CVMASS = 717.5
+CPMASS = 1004.5
+B = 0.0
+C = 0.0
+VCO = 0.0
+T0 = 288.15
+V0 = 1.0
+
+[source]
+kind = "문헌"
+refs = ["Anderson2003"]
+note = "cv 717.5·cp 1004.5 J/(kg·K) 상수(R 287). 15 ℃ 1 기압 → T0 288.15."
+condition = "15 ℃, 1 기압"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

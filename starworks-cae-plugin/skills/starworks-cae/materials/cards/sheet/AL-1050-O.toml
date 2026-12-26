@@ -1,0 +1,54 @@
+id = "AL-1050-O"
+name = "알루미늄 1050-O 판재 (순 알루미늄)"
+model = "MAT_036"
+units = "mm-t-s-N-MPa"
+status = "규격값"
+confidential = false
+
+[params]
+RO = 2.705e-9
+E = 69000.0
+PR = 0.33
+M = 8.0
+R00 = 0.8
+R45 = 0.7
+R90 = 0.8
+HR = 3.0
+
+[curve.LCID]
+eps = [0.0, 0.002, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 0.8, 1.0]
+sig = [30.0, 36.1126, 47.8984, 55.8324, 69.3107, 82.0608, 90.6797, 97.3686, 107.6751, 122.2687, 137.4667, 145.3369]
+
+[thermal]
+TC = 222.0
+HC = 900.0
+
+[expansion]
+ALPHA = 2.36e-5
+
+[props]
+RM = 80.0
+A = 30.0
+N = 0.25
+K = 145.3
+
+[contact]
+FS = 0.15
+FD = 0.12
+
+[damping]
+ZETA = 0.02
+
+[cad]
+category = "판재"
+alias = ["A1050", "1050"]
+
+[source]
+kind = "규격"
+refs = ["EN485", "ASMH2"]
+estimated = ["SIGY", "N", "R00", "R45", "R90", "A", "curve.LCID", "M", "FS", "FD", "ZETA"]
+note = "RM 65–95 은 EN 485-2 1050A-O 범위 가운데, SIGY 는 대표값. n·r 은 가정. 경화 곡선은 추정: n 에서 Hollomon K = Rm·(e/n)^n (목 조건 Considère), Swift σ = K(ε0+εp)^n, ε0 = (SIGY/K)^(1/n) 로 SIGY 에서 시작. K = 145 MPa, n = 0.25. M = 8 는 Barlat 지수 관례값(BCC 6, FCC 8) [Barlat1989]. 마찰 FS·FD·감쇠 ZETA 는 가정(윤활 접촉·사용 응력 수준 대표값). "
+condition = "실온, 준정적, 압연 방향 0° 기준"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"

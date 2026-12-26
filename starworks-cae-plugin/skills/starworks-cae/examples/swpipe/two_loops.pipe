@@ -1,0 +1,13 @@
+# 고리 둘 급수 배관망 (물 20 ℃) — swpipe examples/two_loops.pipe
+fluid water
+node R h=50            # 물탱크 수면 50 m (고정 수두)
+node A q=10            # 사용량 L/s
+node B q=15
+node C q=20
+node D q=5
+pipe P1 R A L=300 D=200      # L m, D mm, eps 기본 0.0015 mm (매끈한 관)
+pipe P2 A B L=400 D=150
+pipe P3 B C L=300 D=150
+pipe P4 A D L=300 D=150
+pipe P5 D C L=400 D=100 eps=0.26  # 주철관 거칠기
+pipe P6 R D L=500 D=150 K=2       # 밸브·엘보 K 합

@@ -1,0 +1,23 @@
+id = "FLU-CH4-AIR-1STEP"
+name = "메탄–공기 한 단계 연소 (Westbrook–Dryer)"
+model = "SW_014"
+units = "SI"
+status = "문헌값"
+confidential = false
+
+[params]
+A = 830000.0
+EA = 125520.0
+AF = -0.3
+BO = 1.3
+QR = 50000000.0
+AFR = 17.2
+
+[source]
+kind = "문헌"
+refs = ["Westbrook1981", "Turns2012"]
+note = "A 8.3e5 (cm³/mol)^(a+b−1)/s, EA 30 kcal/mol = 125520 J/mol, a −0.3, b 1.3. QR 저위발열량 50.0 MJ/kg, 양론 공기/연료 17.2. 층류 화염 속도 0.37 m/s 근처를 맞추는 식 — 원문 표 대조 필요."
+condition = "1 기압, 당량비 0.5~1.5"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

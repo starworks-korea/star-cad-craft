@@ -1,0 +1,28 @@
+id = "GFRP-EGLASS-EPOXY"
+name = "유리/에폭시 E-glass 일방향 (교과서 공개 물성)"
+model = "SW_020"
+units = "mm-t-s-N-MPa"
+status = "교재값"
+confidential = false
+stage = "structural"
+
+[params]
+RO = 1.8e-9
+EA = 38600.0
+EB = 8270.0
+PRBA = 0.05570   # ν12 0.26 × E2/E1
+GAB = 4140.0
+TPLY = 0.125
+XT = 1062.0
+XC = 610.0
+YT = 31.0
+YC = 118.0
+SC = 72.0
+
+[source]
+refs = ["Tsai1980", "Kaw2006"]
+note = "Kaw 표 2.1 값. 두께 방향·층간 값은 CFRP 카드와 같은 가정."
+condition = "실온, 건조"
+
+[history]
+"2026-12-16" = "첫 카드 (MOD-012 기본 소재)"

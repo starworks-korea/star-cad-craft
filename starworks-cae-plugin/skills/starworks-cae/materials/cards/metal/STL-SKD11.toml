@@ -1,0 +1,42 @@
+id = "STL-SKD11"
+name = "냉간 금형강 SKD11 (담금질·뜨임 HRC 58~62)"
+model = "MAT_001"
+units = "mm-t-s-N-MPa"
+status = "문헌값"
+confidential = false
+
+[params]
+RO = 7.7e-9
+E = 210000.0
+PR = 0.3
+
+[thermal]
+TC = 20.0
+HC = 460.0
+
+[expansion]
+ALPHA = 1.1e-5
+
+[props]
+HARD = "HRC 58~62"
+
+[contact]
+FS = 0.12
+FD = 0.096
+
+[damping]
+ZETA = 0.01
+
+[cad]
+category = "금형강"
+alias = ["SKD11", "D2", "STD11"]
+
+[source]
+kind = "문헌"
+refs = ["ASMH1"]
+estimated = ["FS", "FD", "ZETA"]
+note = "금형·펀치용 탄성값. E 210 GPa·밀도 7.7 은 공구강 대표값. 경도가 높아 성형 해석에서는 보통 MAT_020 강체로 둠. 마찰 FS·FD·감쇠 ZETA 는 가정(윤활 접촉·사용 응력 수준 대표값). "
+condition = "실온"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"

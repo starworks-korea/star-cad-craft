@@ -1,0 +1,22 @@
+id = "EOS-STIFF-WATER"
+name = "물 — 굳힌 기체 (2상 확산 계면)"
+model = "SW_061"
+units = "SI"
+status = "문헌값"
+confidential = false
+
+[params]
+RO = 1000.0
+GAMMA = 4.4
+PINF = 600000000.0
+E0 = 776500389.7058824
+V0 = 1.0
+
+[source]
+kind = "문헌"
+refs = ["Saurel1999"]
+note = "γ=4.4, p∞=6e8 Pa. E0 는 1 기압이 되도록: E0 = ρ0 e = (p + γp∞)/(γ−1)."
+condition = "20 ℃, 1 기압"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

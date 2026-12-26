@@ -1,0 +1,23 @@
+id = "MTX-PP-HOMO"
+name = "폴리프로필렌 호모 (열가소) — 원문 대조 전"
+model = "SW_021"
+units = "mm-t-s-N-MPa"
+status = "검토 전"
+confidential = false
+stage = "structural"
+
+[params]
+RO = 0.905e-9
+EM = 1500.0
+PRM = 0.40
+XTM = 33.0
+TG = -10.0
+
+[source]
+kind = "문헌"
+refs = ["CAMPUSDB"]
+note = "원문 대조 전: 등급마다 E 1.2~1.8 GPa 로 넓음. 쓰기 전에 실제 등급 자료로 바꿀 것."
+condition = "실온, 건조"
+
+[history]
+"2026-12-25" = "첫 카드 (복합소재 물성 스레드)"

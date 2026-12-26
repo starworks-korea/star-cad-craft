@@ -1,0 +1,5 @@
+# IM7/8552 [90/0/±45]3s 무노치 띠 인장 (Camanho et al. 2007: XT_L = 845.1 MPa, 파단 변형률 12900 µε)
+*OHT D=0 W=12 L=24
+*MESH H=0.5
+*SOFT EXP
+*COMPARE EXP=845.1

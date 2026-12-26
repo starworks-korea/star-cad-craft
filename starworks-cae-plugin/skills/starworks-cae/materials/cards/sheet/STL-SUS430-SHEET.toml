@@ -1,0 +1,58 @@
+id = "STL-SUS430-SHEET"
+name = "스테인리스 SUS430 판재 (페라이트계)"
+model = "MAT_036"
+units = "mm-t-s-N-MPa"
+status = "규격값"
+confidential = false
+
+[params]
+RO = 7.7e-9
+E = 200000.0
+PR = 0.3
+M = 6.0
+R00 = 1.1
+R45 = 0.9
+R90 = 1.3
+HR = 3.0
+
+[curve.LCID]
+eps = [0.0, 0.002, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 0.8, 1.0]
+sig = [205.0, 235.0395, 292.4253, 330.018, 391.8923, 448.3888, 485.6157, 514.0305, 557.0762, 616.6654, 677.2378, 708.0747]
+
+[curve.FLD]
+e2 = [-0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3]
+e1 = [0.6049, 0.5049, 0.4049, 0.3049, 0.3413, 0.3777, 0.4141]
+
+[thermal]
+TC = 26.1
+HC = 460.0
+
+[expansion]
+ALPHA = 1.04e-5
+
+[props]
+RM = 420.0
+A = 22.0
+N = 0.2
+K = 707.8
+
+[contact]
+FS = 0.15
+FD = 0.12
+
+[damping]
+ZETA = 0.02
+
+[cad]
+category = "판재"
+alias = ["STS430", "430"]
+
+[source]
+kind = "규격"
+refs = ["ASTMA240"]
+estimated = ["N", "R00", "R45", "R90", "curve.LCID", "M", "curve.FLD", "FS", "FD", "ZETA"]
+note = "SIGY·RM·A 는 ASTM A240 / JIS G 4305 최솟값. n·r 은 가정. 경화 곡선은 추정: n 에서 Hollomon K = Rm·(e/n)^n (목 조건 Considère), Swift σ = K(ε0+εp)^n, ε0 = (SIGY/K)^(1/n) 로 SIGY 에서 시작. K = 708 MPa, n = 0.2. M = 6 는 Barlat 지수 관례값(BCC 6, FCC 8) [Barlat1989]. FLD 는 Keeler–Brazier 식 추정 [Keeler1977]: t = 1.0 mm 기준 FLC0 = (23.3 + 14.13 t)·n/0.21 % → 로그 0.305, 두께가 다르면 다시 계산. 모양은 왼쪽 e1 = FLC0 − e2, 오른쪽 기울기 tan20°. 마찰 FS·FD·감쇠 ZETA 는 가정(윤활 접촉·사용 응력 수준 대표값). "
+condition = "실온, 준정적, 압연 방향 0° 기준"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"

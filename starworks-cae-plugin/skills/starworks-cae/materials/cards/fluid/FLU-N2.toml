@@ -1,0 +1,23 @@
+id = "FLU-N2"
+name = "질소 — 이상 기체 + Sutherland"
+model = "SW_013"
+units = "SI"
+status = "교재값"
+confidential = false
+
+[params]
+R = 296.8
+GAMMA = 1.4
+MU0 = 1.663e-05
+T0 = 273.15
+S = 107.0
+PR = 0.71
+
+[source]
+kind = "문헌"
+refs = ["White2006", "Sutherland1893"]
+note = "Sutherland 3상수(MU0, T0 = 273.15 K, S)."
+condition = "100~1500 K 근처"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

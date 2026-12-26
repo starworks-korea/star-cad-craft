@@ -1,0 +1,23 @@
+id = "MTX-EPOXY-GENERIC"
+name = "에폭시 수지(일반, 경화 후) — 가정 대표값"
+model = "SW_021"
+units = "mm-t-s-N-MPa"
+status = "가정"
+confidential = false
+stage = "structural"
+
+[params]
+RO = 1.20e-9
+EM = 3500.0
+PRM = 0.35
+XTM = 80.0
+TG = 150.0
+
+[source]
+kind = "가정"
+refs = ["Kaw2006"]
+note = "가정: 교재 범위(E 3~4 GPa, 강도 60~90 MPa)의 가운데. Tg 는 경화 조건에 크게 좌우. 실제 수지 자료로 바꿀 것."
+condition = "실온, 건조"
+
+[history]
+"2026-12-25" = "첫 카드 (복합소재 물성 스레드)"

@@ -1,0 +1,7 @@
+swsph | S2 Taylor 구리 막대 (Abaqus 벤치마크) R/dx=8
+tag tb8
+dx 0.4e-3
+mat 1 rho=8970 e=110e9 nu=0.3 sy=314e6
+cyl part=1 mat=1 r=3.2e-3 h=32.4e-3 v=0,0,-227
+wall n=0,0,1 d=0
+run t=80e-6 hist=160

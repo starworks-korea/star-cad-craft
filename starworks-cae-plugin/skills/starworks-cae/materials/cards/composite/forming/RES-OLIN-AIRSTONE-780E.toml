@@ -1,0 +1,31 @@
+id = "RES-OLIN-AIRSTONE-780E"
+name = "Olin Airstone 780E + 785H 에폭시 (인퓨전·RTM 표준 경화, 비교 기준)"
+model = "SW_042"
+units = "mm-t-s-N-MPa"
+status = "문헌값"
+confidential = false
+stage = "curing"
+
+[params]
+HR = 410.0
+A2 = 56940.0
+E2 = 49300.0
+M = 0.28
+N = 2.32
+DC = 1300.0
+ALC0 = 0.958
+AMU = 2.23e-11      # 2.23e-5 Pa·s
+EMU = 23670.0
+AGEL = 0.69
+VA = -1.77
+VB = 5.07
+MUMAX = 1.0
+
+[source]
+kind = "문헌"
+refs = ["Barcenas2023"]
+note = "MUMAX 는 가정(1e6 Pa·s)."
+condition = "M-DSC·평행판 레오미터"
+
+[history]
+"2026-12-25" = "첫 카드 (복합소재 물성 스레드, 대표님 12/25 \"기본으로 갖고 있어야\")"

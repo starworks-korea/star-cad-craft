@@ -1,0 +1,11 @@
+rtm plate_cure_80C
+# 2단계 예제: 경화에 따른 점도 (기본 수지 카드 RES-OLIN-AIRSTONE-780E, 금형 80 ℃)
+mesh rect l=600 w=300 nx=60 ny=30
+thick 3
+vf 0.5
+perm k1=2e-10 k2=1e-10
+cure default
+temp mold=80
+inlet line x=0 p=3
+vent line x=600 p=1
+probe x=300 y=150

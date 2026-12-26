@@ -1,0 +1,26 @@
+id = "EOS-NASG-WATER-VAP"
+name = "수증기 — NASG"
+model = "SW_062"
+units = "SI"
+status = "문헌값"
+confidential = false
+
+[params]
+RO = 0.6
+GAMMA = 1.47
+PINF = 0.0
+B = 0.0
+Q = 2077616.0
+E0 = 1.462155e+06   # 1 기압이 되도록 맞춘 값
+V0 = 1.0
+[thermal]
+CV = 955.0
+
+[source]
+kind = "문헌"
+refs = ["LeMetayer2016"]
+note = "E0 는 처음 밀도에서 1 기압이 되게 맞춤. 값은 공개 문헌 표의 대표값을 옮겨 적은 것 — 원문 표와 한 번 대조할 것(대조 전 status 문헌값·검토 전)."
+condition = "300~500 K 포화선 맞춤"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

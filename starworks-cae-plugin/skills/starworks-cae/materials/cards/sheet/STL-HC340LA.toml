@@ -1,0 +1,58 @@
+id = "STL-HC340LA"
+name = "고장력 저합금 강판 HC340LA (HSLA 340)"
+model = "MAT_036"
+units = "mm-t-s-N-MPa"
+status = "규격값"
+confidential = false
+
+[params]
+RO = 7.85e-9
+E = 206000.0
+PR = 0.3
+M = 6.0
+R00 = 1.0
+R45 = 0.9
+R90 = 1.1
+HR = 3.0
+
+[curve.LCID]
+eps = [0.0, 0.002, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 0.8, 1.0]
+sig = [380.0, 387.6033, 411.2983, 432.4958, 473.3259, 513.59, 540.5875, 561.2019, 592.2538, 634.6528, 676.9016, 698.065]
+
+[curve.FLD]
+e2 = [-0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3]
+e1 = [0.5228, 0.4228, 0.3228, 0.2228, 0.2592, 0.2956, 0.332]
+
+[thermal]
+TC = 50.0
+HC = 470.0
+
+[expansion]
+ALPHA = 1.2e-5
+
+[props]
+RM = 460.0
+A = 21.0
+N = 0.14
+K = 696.8
+
+[contact]
+FS = 0.12
+FD = 0.096
+
+[damping]
+ZETA = 0.02
+
+[cad]
+category = "판재"
+alias = ["HSLA340", "SPFC440"]
+
+[source]
+kind = "규격"
+refs = ["EN10268"]
+estimated = ["SIGY", "N", "R00", "R45", "R90", "curve.LCID", "M", "curve.FLD", "FS", "FD", "ZETA"]
+note = "항복 340–420·인장 410–510·A80 ≥ 21 은 EN 10268 범위에서 가운데 값. n·r 은 가정(HSLA 일반 경향). 경화 곡선은 추정: n 에서 Hollomon K = Rm·(e/n)^n (목 조건 Considère), Swift σ = K(ε0+εp)^n, ε0 = (SIGY/K)^(1/n) 로 SIGY 에서 시작. K = 697 MPa, n = 0.14. M = 6 는 Barlat 지수 관례값(BCC 6, FCC 8) [Barlat1989]. FLD 는 Keeler–Brazier 식 추정 [Keeler1977]: t = 1.0 mm 기준 FLC0 = (23.3 + 14.13 t)·n/0.21 % → 로그 0.223, 두께가 다르면 다시 계산. 모양은 왼쪽 e1 = FLC0 − e2, 오른쪽 기울기 tan20°. 마찰 FS·FD·감쇠 ZETA 는 가정(윤활 접촉·사용 응력 수준 대표값). "
+condition = "실온, 준정적, 압연 방향 0° 기준"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"

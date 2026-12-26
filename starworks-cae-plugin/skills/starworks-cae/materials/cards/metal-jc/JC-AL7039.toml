@@ -1,0 +1,42 @@
+id = "JC-AL7039"
+name = "알루미늄 7039 (Johnson–Cook)"
+model = "MAT_015"
+units = "mm-t-s-N-MPa"
+status = "문헌값"
+confidential = false
+
+[params]
+RO = 2.7699999999999997e-9
+G = 27600.0
+E = 73000.0
+PR = 0.33
+A = 337.0
+B = 343.0
+N = 0.41
+C = 0.01
+M = 1.0
+TM = 603.85
+TR = 20.0
+EPS0 = 1.0
+CP = 8.75e8
+
+[contact]
+FS = 0.15
+FD = 0.1
+
+[damping]
+ZETA = 0.02
+
+[cad]
+category = "고속 변형(JC)"
+alias = ["7039 JC"]
+
+[source]
+kind = "문헌"
+refs = ["Johnson1983"]
+estimated = ["E", "PR", "FS", "FD", "ZETA"]
+note = "A·B·N·C·M·녹는점·밀도·비열·G 는 원 논문 표 값. 녹는점은 K → ℃ 로 바꿈, CP 는 J/kg·K × 1e6 = mm²/(s²·K) (mm-t-s 단위). EPS0 = 1 /s 는 원 논문 기준 속도. E·PR 은 G 와 맞춘 대표값(추정). 충돌·고속 가공용 — 준정적 설계에는 MAT_024 카드를 쓸 것. 마찰 FS·FD·감쇠 ZETA 는 가정(윤활 접촉·사용 응력 수준 대표값). "
+condition = "원 논문 시험 범위(비틀림·홉킨슨 봉, 실온~고온)"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"

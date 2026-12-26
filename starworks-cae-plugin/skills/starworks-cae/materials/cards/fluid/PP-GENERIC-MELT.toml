@@ -1,0 +1,45 @@
+id = "PP-GENERIC-MELT"
+name = "PP 단독중합 일반 (사출) — Cross-WLF + Tait"
+model = "SW_011"
+units = "SI"
+status = "가정"
+confidential = false
+
+[params]
+N = 0.3
+TAUSTAR = 25000.0
+D1 = 100000000000000.0
+D2 = 263.15
+D3 = 0.0
+A1 = 30.0
+A2T = 51.6
+[pvt]   # SW_012 이름, 가정값
+B1M = 1.29e-3
+B2M = 9.0e-7
+B3M = 7.0e7
+B4M = 4.5e-3
+B1S = 1.18e-3
+B2S = 6.0e-7
+B3S = 1.5e8
+B4S = 3.5e-3
+B5 = 440.0
+B6 = 2.0e-7
+B7 = 1.0e-4
+B8 = 0.05
+B9 = 1.0e-8
+
+[thermal]
+K = 0.17
+CP = 2700.0
+TMELT = 503.15
+TMOLD = 313.15
+TEJECT = 373.15
+
+[source]
+kind = "가정"
+refs = ["Kennedy2013"]
+note = "가정: 등급 미정 PP 의 대표 크기(230 ℃·γ̇→0 에서 η0 ≈ 1900 Pa·s, 녹은 밀도 ≈ 775 kg/m³). 실제 등급 TDS·CAMPUS 값으로 바꿀 것."
+condition = "사출 온도 200~260 ℃"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

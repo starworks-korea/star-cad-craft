@@ -1,0 +1,8 @@
+# 직사각형 판 한 변 게이트, Cross-WLF (PP 꼴 가정값)
+shell plate_crosswlf
+mesh rect l=100 w=20 nx=50 ny=4
+thick 2
+visc cross n=0.25 tau=3e4 d1=1e12 a1=27 a2=51.6 tstar=373.15
+melt t=230
+gate line x=0 q=10
+probe x=50 y=10

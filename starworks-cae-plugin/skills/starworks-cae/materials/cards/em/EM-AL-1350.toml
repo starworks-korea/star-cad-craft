@@ -1,0 +1,22 @@
+id = "EM-AL-1350"
+name = "알루미늄 전선용 1350 (61 % IACS)"
+model = "SW_030"
+units = "SI"
+status = "규격값"
+confidential = false
+
+[params]
+EPSR = 1.0
+SIGMA = 35400000.0
+MUR = 1.000022
+ALPHA_R = 0.00403
+TREF = 293.15
+
+[source]
+kind = "규격"
+refs = ["IEC60028", "ASMHandbook2"]
+note = "61 % IACS = 3.54e7 S/m, 온도 계수 0.00403/K."
+condition = "20 ℃"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

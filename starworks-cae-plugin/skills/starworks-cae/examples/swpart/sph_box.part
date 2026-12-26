@@ -1,0 +1,5 @@
+swpart | SPH 상자 채움 — 물 100×50×40 mm, 입자 간격 2 mm (단위 mm·t·s)
+box lo=0,0,0 hi=100,50,40
+fill relax dx=2 iters=100      # 바둑판 → 겉면 맞춤 이완 (DEFINE_SPH_MESH_BOX 와 같은 자리 + 이완)
+export k sph pid=1 file=water_sph.k
+export csv file=water_sph.csv

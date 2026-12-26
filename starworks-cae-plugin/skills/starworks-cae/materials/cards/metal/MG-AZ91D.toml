@@ -1,0 +1,44 @@
+id = "MG-AZ91D"
+name = "마그네슘 다이캐스팅 AZ91D"
+model = "MAT_024"
+units = "mm-t-s-N-MPa"
+status = "문헌값"
+confidential = false
+
+[params]
+RO = 1.81e-9
+E = 45000.0
+PR = 0.35
+SIGY = 160.0
+
+[thermal]
+TC = 72.0
+HC = 1050.0
+
+[expansion]
+ALPHA = 2.6e-5
+
+[props]
+RM = 250.0
+A = 3.0
+
+[contact]
+FS = 0.15
+FD = 0.1
+
+[damping]
+ZETA = 0.02
+
+[cad]
+category = "마그네슘"
+alias = ["AZ91"]
+
+[source]
+kind = "문헌"
+refs = ["ASMH2"]
+estimated = ["FS", "FD", "ZETA"]
+note = "SIGY 160·RM 250·A 3 % 는 ASM 핸드북 대표값. 취성에 가까워 경화 곡선 없음. 마찰 FS·FD·감쇠 ZETA 는 가정(윤활 접촉·사용 응력 수준 대표값). "
+condition = "실온, 준정적"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"

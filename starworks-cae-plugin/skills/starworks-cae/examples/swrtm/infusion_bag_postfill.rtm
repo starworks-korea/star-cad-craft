@@ -1,0 +1,12 @@
+infusion panel_bag_medium
+# 5단계 예제: 진공 인퓨전 채움 + 채운 뒤 블리딩(주입구 닫음) → 두께·Vf 가 다 눌린 값으로
+mesh rect l=800 w=300 nx=80 ny=30
+thick 4
+perm ka1=6.2923e-3 kb1=-10.188 ka2=5.9672e-3 kb2=-10.602
+resin mu=0.2
+bag p=1
+medium h=0.8 k=5e-9 phi=0.8 x 0 750
+inlet line x=0 p=1
+vent line x=800 p=0.05
+probe x=400 y=150
+postfill inlet=closed

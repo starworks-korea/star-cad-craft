@@ -1,0 +1,50 @@
+id = "CU-C1100-O"
+name = "무산소 아닌 터프피치 구리 C1100 (어닐링)"
+model = "MAT_024"
+units = "mm-t-s-N-MPa"
+status = "문헌값"
+confidential = false
+
+[params]
+RO = 8.89e-9
+E = 115000.0
+PR = 0.31
+SIGY = 69.0
+
+[curve.LCSS]
+eps = [0.0, 0.002, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 0.8, 1.0]
+sig = [69.0, 78.137, 102.9057, 123.4162, 163.0288, 204.6284, 234.5912, 258.7523, 297.4071, 354.8624, 417.803, 451.5573]
+
+[thermal]
+TC = 388.0
+HC = 385.0
+
+[expansion]
+ALPHA = 1.7e-5
+
+[props]
+RM = 220.0
+A = 45.0
+N = 0.35
+K = 450.8
+
+[contact]
+FS = 0.15
+FD = 0.1
+
+[damping]
+ZETA = 0.02
+
+[cad]
+category = "구리 합금"
+alias = ["Copper", "C11000", "C1100"]
+
+[source]
+kind = "문헌"
+refs = ["ASMH2"]
+estimated = ["N", "curve.LCSS", "FS", "FD", "ZETA"]
+note = "SIGY 69·RM 220·E 115 GPa 는 ASM 핸드북 C11000 어닐링 대표값. n 은 가정. 경화 곡선은 추정: n 에서 Hollomon K = Rm·(e/n)^n (목 조건 Considère), Swift σ = K(ε0+εp)^n, ε0 = (SIGY/K)^(1/n) 로 SIGY 에서 시작. K = 451 MPa, n = 0.35. 마찰 FS·FD·감쇠 ZETA 는 가정(윤활 접촉·사용 응력 수준 대표값). "
+condition = "실온, 준정적"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"

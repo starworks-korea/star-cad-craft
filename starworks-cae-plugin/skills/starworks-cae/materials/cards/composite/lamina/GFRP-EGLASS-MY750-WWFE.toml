@@ -1,0 +1,31 @@
+id = "GFRP-EGLASS-MY750-WWFE"
+name = "유리/에폭시 E-glass/MY750 UD (WWFE-I) — 원문 대조 전"
+model = "SW_020"
+units = "mm-t-s-N-MPa"
+status = "검토 전"
+confidential = false
+stage = "structural"
+
+[params]
+RO = 2.0e-9
+EA = 45600.0
+EB = 16200.0
+PRBA = 0.09876
+GAB = 5830.0
+TPLY = 0.125
+XT = 1280.0
+XC = 800.0
+YT = 40.0
+YC = 145.0
+SC = 73.0
+VF = 0.60
+PRCB = 0.4
+
+[source]
+kind = "문헌"
+refs = ["Soden1998", "Hinton2004"]
+note = "WWFE-I 공식 입력 물성(Soden 1998 표) — 기억값으로 적었고 원문 표를 아직 다시 열어 대조하지 못함(공개본 미확보). 밀도는 섬유·수지 혼합 법칙 가정, 장 두께 0.125 는 가정. 두께 방향 EC=EB, ν23=0.4(원문 값). PRBA = 0.278·E2/E1."
+condition = "실온, 건조, 준정적"
+
+[history]
+"2026-12-25" = "첫 카드 (복합소재 물성 스레드)"

@@ -1,0 +1,58 @@
+id = "AL-6016-T4"
+name = "알루미늄 6016-T4 판재 (차체 바깥)"
+model = "MAT_036"
+units = "mm-t-s-N-MPa"
+status = "문헌값"
+confidential = false
+
+[params]
+RO = 2.7e-9
+E = 70000.0
+PR = 0.33
+M = 8.0
+R00 = 0.7
+R45 = 0.45
+R90 = 0.65
+HR = 3.0
+
+[curve.LCID]
+eps = [0.0, 0.002, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 0.8, 1.0]
+sig = [120.0, 125.4151, 142.9613, 159.558, 194.0396, 231.3996, 258.3632, 280.0013, 314.3288, 364.6012, 418.6449, 447.2121]
+
+[curve.FLD]
+e2 = [-0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3]
+e1 = [0.57, 0.47, 0.37, 0.27, 0.3064, 0.3428, 0.3792]
+
+[thermal]
+TC = 200.0
+HC = 900.0
+
+[expansion]
+ALPHA = 2.34e-5
+
+[props]
+RM = 230.0
+A = 25.0
+N = 0.3
+K = 445.5
+
+[contact]
+FS = 0.15
+FD = 0.12
+
+[damping]
+ZETA = 0.02
+
+[cad]
+category = "판재"
+alias = ["A6016"]
+
+[source]
+kind = "문헌"
+refs = ["Prillhofer2014", "Elsayed2023"]
+estimated = ["SIGY", "RM", "R00", "R45", "R90", "E", "curve.LCID", "M", "FS", "FD", "ZETA"]
+note = "n ≈ 0.30 은 [Prillhofer2014], 상온 평면 변형 한계 0.27 은 [Elsayed2023]. SIGY·RM·r 은 차체용 6xxx T4 대표 수준 가정(시효 시간에 따라 바뀜). 경화 곡선은 추정: n 에서 Hollomon K = Rm·(e/n)^n (목 조건 Considère), Swift σ = K(ε0+εp)^n, ε0 = (SIGY/K)^(1/n) 로 SIGY 에서 시작. K = 446 MPa, n = 0.3. M = 8 는 Barlat 지수 관례값(BCC 6, FCC 8) [Barlat1989]. FLC0 0.27 은 문헌값 [Elsayed2023], 곡선 모양은 추정(왼쪽 e1 = FLC0 − e2, 오른쪽 기울기 tan20°). 마찰 FS·FD·감쇠 ZETA 는 가정(윤활 접촉·사용 응력 수준 대표값). "
+condition = "실온, 준정적, 압연 방향 0° 기준"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"

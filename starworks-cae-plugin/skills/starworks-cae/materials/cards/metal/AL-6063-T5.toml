@@ -1,0 +1,52 @@
+id = "AL-6063-T5"
+name = "알루미늄 6063-T5 (압출재)"
+model = "MAT_024"
+units = "mm-t-s-N-MPa"
+status = "문헌값"
+confidential = false
+
+[params]
+RO = 2.69e-9
+E = 68900.0
+PR = 0.33
+SIGY = 145.0
+C = 6500.0
+P = 4.0
+
+[curve.LCSS]
+eps = [0.0, 0.002, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 0.8, 1.0]
+sig = [145.0, 152.4997, 167.6882, 177.5043, 192.9348, 206.1803, 214.4992, 220.6493, 229.6645, 241.6036, 253.1726, 258.8658]
+
+[thermal]
+TC = 209.0
+HC = 900.0
+
+[expansion]
+ALPHA = 2.34e-5
+
+[props]
+RM = 186.0
+A = 12.0
+N = 0.1
+K = 258.8
+
+[contact]
+FS = 0.15
+FD = 0.1
+
+[damping]
+ZETA = 0.02
+
+[cad]
+category = "알루미늄"
+alias = ["A6063", "6063"]
+
+[source]
+kind = "문헌"
+refs = ["ASMH2", "Jones1989"]
+estimated = ["N", "curve.LCSS", "FS", "FD", "ZETA"]
+note = "SIGY 145·RM 186 은 ASM 핸드북 대표값. n 은 가정. Cowper–Symonds C = 6500 /s, P = 4 는 문헌 대표값 [Jones1989]. 경화 곡선은 추정: n 에서 Hollomon K = Rm·(e/n)^n (목 조건 Considère), Swift σ = K(ε0+εp)^n, ε0 = (SIGY/K)^(1/n) 로 SIGY 에서 시작. K = 259 MPa, n = 0.1. 마찰 FS·FD·감쇠 ZETA 는 가정(윤활 접촉·사용 응력 수준 대표값). "
+condition = "실온, 준정적"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"

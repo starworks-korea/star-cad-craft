@@ -1,0 +1,34 @@
+id = "RES-HEXION-EPIKOTE-50475"
+name = "Hexion EPIKOTE 50475 + EPIKURE 05500 빠른 경화 에폭시 (HP-RTM·액상 압축 성형)"
+model = "SW_042"
+units = "mm-t-s-N-MPa"
+status = "문헌값"
+confidential = false
+stage = "curing"
+
+[params]
+HR = 487.0
+A1 = 0.0
+A2 = 94100.0
+E2 = 48070.0
+M = 0.34
+N = 1.67
+DC = 100.0
+ALC0 = 0.911
+ALCT = 0.0
+AMU = 6.99e-13      # 6.99e-7 Pa·s
+EMU = 39640.0
+AGEL = 0.65
+VA = -1.96
+VB = 9.80
+MUMAX = 1.0
+
+[source]
+kind = "문헌"
+refs = ["Barcenas2023"]
+note = "단일 자촉매형 K·α^m(1−α)^n 을 A2·E2·M·N 에 넣음. 원 논문은 110 ℃(Tc) 위에서 A·m·n 이 온도에 따라 바뀌는 식을 더 씀 — 우리 판은 상수(낮은 온도 쪽 값). MUMAX 는 가정(1e6 Pa·s)."
+condition = "M-DSC·평행판 레오미터, 등온·승온. 경화식 상수는 110 ℃ 이하에서만 유효(그 위는 원 논문이 A·m·n 을 온도 따라 바꿈 — 이 카드로 110 ℃ 넘게 풀면 발열·경화 속도는 참고값)"
+
+[history]
+"2026-12-26" = "유효 온도 범위(110 ℃ 이하)를 condition 에 적음"
+"2026-12-25" = "첫 카드 (복합소재 물성 스레드, 대표님 12/25 \"기본으로 갖고 있어야\")"

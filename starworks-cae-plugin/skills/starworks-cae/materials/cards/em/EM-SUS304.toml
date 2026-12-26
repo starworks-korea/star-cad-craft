@@ -1,0 +1,22 @@
+id = "EM-SUS304"
+name = "스테인리스 304 (풀림)"
+model = "SW_030"
+units = "SI"
+status = "문헌값"
+confidential = false
+
+[params]
+EPSR = 1.0
+SIGMA = 1390000.0
+MUR = 1.02
+ALPHA_R = 0.00094
+TREF = 293.15
+
+[source]
+kind = "문헌"
+refs = ["ASMHandbook1"]
+note = "비저항 0.72 μΩ·m → 1.39e6 S/m. 냉간 가공되면 μr 이 1.5 이상으로 오를 수 있음."
+condition = "20 ℃"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

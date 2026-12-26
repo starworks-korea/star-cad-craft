@@ -1,0 +1,24 @@
+id = "FLU-EPOXY-ASSUMED"
+name = "에폭시 일반 (가정값)"
+model = "SW_010"
+units = "SI"
+status = "가정"
+confidential = false
+
+[params]
+RHO = 1150.0
+SIGMA = 0.040
+THETA = 45.0
+LAW = "NEWTON"
+ETA0 = 10.0
+SHIFT = "ARRHENIUS"
+TREF = 298.15
+EA = 65000.0
+
+[source]
+refs = []
+note = "가정값. 실제 수지 TDS·점도계 측정값으로 바꿀 것."
+condition = "25 ℃ 기준"
+
+[history]
+"2026-12-16" = "coatflow Resin epoxy 에서 옮김"

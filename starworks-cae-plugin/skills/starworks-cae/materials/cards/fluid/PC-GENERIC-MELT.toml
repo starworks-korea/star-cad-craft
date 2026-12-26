@@ -1,0 +1,45 @@
+id = "PC-GENERIC-MELT"
+name = "PC 일반 (사출) — Cross-WLF + Tait"
+model = "SW_011"
+units = "SI"
+status = "가정"
+confidential = false
+
+[params]
+N = 0.17
+TAUSTAR = 700000.0
+D1 = 3100000000000.0
+D2 = 417.0
+D3 = 0.0
+A1 = 30.0
+A2T = 51.6
+[pvt]   # SW_012 이름, 가정값 (비결정성: B7~B9 = 0)
+B1M = 8.7e-4
+B2M = 5.5e-7
+B3M = 1.8e8
+B4M = 4.0e-3
+B1S = 8.7e-4
+B2S = 2.0e-7
+B3S = 2.6e8
+B4S = 3.2e-3
+B5 = 418.0
+B6 = 3.0e-7
+B7 = 0.0
+B8 = 0.0
+B9 = 0.0
+
+[thermal]
+K = 0.20
+CP = 1700.0
+TMELT = 573.15
+TMOLD = 363.15
+TEJECT = 400.15
+
+[source]
+kind = "가정"
+refs = ["Kennedy2013"]
+note = "가정: 300 ℃ 에서 η0 ≈ 500 Pa·s 근처, 거의 뉴턴(τ* 큼). 실제 등급 값으로 바꿀 것."
+condition = "사출 온도 280~320 ℃"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

@@ -1,0 +1,54 @@
+id = "AL-5182-O"
+name = "알루미늄 5182-O 판재 (차체 안쪽)"
+model = "MAT_036"
+units = "mm-t-s-N-MPa"
+status = "문헌값"
+confidential = false
+
+[params]
+RO = 2.65e-9
+E = 69600.0
+PR = 0.33
+M = 8.0
+R00 = 0.8
+R45 = 0.7
+R90 = 0.75
+HR = 3.0
+
+[curve.LCID]
+eps = [0.0, 0.002, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 0.8, 1.0]
+sig = [130.0, 137.9983, 162.4328, 184.3203, 227.9932, 274.0381, 306.8819, 333.104, 374.5475, 435.0319, 499.8992, 534.1493]
+
+[thermal]
+TC = 123.0
+HC = 904.0
+
+[expansion]
+ALPHA = 2.41e-5
+
+[props]
+RM = 275.0
+A = 25.0
+N = 0.3
+K = 532.7
+
+[contact]
+FS = 0.15
+FD = 0.12
+
+[damping]
+ZETA = 0.02
+
+[cad]
+category = "판재"
+alias = ["A5182"]
+
+[source]
+kind = "문헌"
+refs = ["ASMH2"]
+estimated = ["N", "R00", "R45", "R90", "curve.LCID", "M", "FS", "FD", "ZETA"]
+note = "SIGY 130·RM 275 는 ASM 핸드북 대표값. 5xxx 는 상온에서 동적 변형 시효(PLC 띠) — n 0.30·r 은 가정. 경화 곡선은 추정: n 에서 Hollomon K = Rm·(e/n)^n (목 조건 Considère), Swift σ = K(ε0+εp)^n, ε0 = (SIGY/K)^(1/n) 로 SIGY 에서 시작. K = 533 MPa, n = 0.3. M = 8 는 Barlat 지수 관례값(BCC 6, FCC 8) [Barlat1989]. 마찰 FS·FD·감쇠 ZETA 는 가정(윤활 접촉·사용 응력 수준 대표값). "
+condition = "실온, 준정적, 압연 방향 0° 기준"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"
