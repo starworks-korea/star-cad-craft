@@ -1,0 +1,31 @@
+id = "CFRP-T300-BSL914C-WWFE"
+name = "탄소/에폭시 T300/BSL914C UD (세계 파손 예측 경연 WWFE-I) — 원문 대조 전"
+model = "SW_020"
+units = "mm-t-s-N-MPa"
+status = "검토 전"
+confidential = false
+stage = "structural"
+
+[params]
+RO = 1.55e-9
+EA = 138000.0
+EB = 11000.0
+PRBA = 0.02232
+GAB = 5500.0
+TPLY = 0.125
+XT = 1500.0
+XC = 900.0
+YT = 27.0
+YC = 200.0
+SC = 80.0
+VF = 0.60
+PRCB = 0.4
+
+[source]
+kind = "문헌"
+refs = ["Soden1998", "Hinton2004"]
+note = "WWFE-I 공식 입력 물성(Soden 1998 표) — 기억값으로 적었고 원문 표를 아직 다시 열어 대조하지 못함(공개본 미확보). 밀도는 섬유·수지 혼합 법칙 가정, 장 두께 0.125 는 가정. 두께 방향 EC=EB, ν23=0.4(원문 값). PRBA = ν12 0.28·E2/E1."
+condition = "실온, 건조, 준정적"
+
+[history]
+"2026-12-25" = "첫 카드 (복합소재 물성 스레드)"

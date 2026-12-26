@@ -1,0 +1,32 @@
+id = "RES-GURIT-PRIME130-FAST"
+name = "Gurit PRIME 130 (SPX26528 + SPX26180 빠른 경화제) 에폭시 — 액상 성형"
+model = "SW_042"
+units = "mm-t-s-N-MPa"
+status = "문헌값"
+confidential = false
+stage = "curing"
+
+[params]
+HR = 440.0
+A2 = 1.9e7
+E2 = 61290.0
+M = 0.15
+N = 2.63
+DC = 40.0
+ALC0 = 0.820
+AMU = 2.30e-9       # 2.30e-3 Pa·s
+EMU = 14790.0
+AGEL = 0.67
+VA = 1.00
+VB = 4.40
+MUMAX = 1.0
+
+[source]
+kind = "문헌"
+refs = ["Barcenas2023"]
+note = "원 논문은 80 ℃(Tc) 위에서 A·m·n 을 온도 로지스틱 식으로 바꿈(A0 1.9e7, m0 0.15, n0 2.63 이 기준) — 우리 판은 기준 상수만. MUMAX 가정."
+condition = "M-DSC·평행판 레오미터. 경화식 상수는 80 ℃ 이하에서만 유효(그 위는 원 논문이 A·m·n 을 온도 따라 바꿈 — 넘게 풀면 참고값)"
+
+[history]
+"2026-12-26" = "유효 온도 범위(80 ℃ 이하)를 condition 에 적음"
+"2026-12-25" = "첫 카드 (복합소재 물성 스레드, 대표님 12/25 \"기본으로 갖고 있어야\")"

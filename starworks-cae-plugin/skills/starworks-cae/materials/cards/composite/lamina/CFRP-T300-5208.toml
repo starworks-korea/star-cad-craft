@@ -1,0 +1,28 @@
+id = "CFRP-T300-5208"
+name = "탄소/에폭시 T300/5208 일방향 (교과서 공개 물성)"
+model = "SW_020"
+units = "mm-t-s-N-MPa"
+status = "교재값"
+confidential = false
+stage = "structural"
+
+[params]
+RO = 1.6e-9
+EA = 181000.0
+EB = 10300.0
+PRBA = 0.01593   # ν12 0.28 × E2/E1
+GAB = 7170.0
+TPLY = 0.125
+XT = 1500.0
+XC = 1500.0
+YT = 40.0
+YC = 246.0
+SC = 68.0
+
+[source]
+refs = ["Tsai1980", "Kaw2006"]
+note = "Kaw 표 2.1 / Tsai–Hahn 값. E3=E2, ν23=0.4, G23=E3/2(1+ν23), ZT=YT, 층간 전단=SC 는 가정. 실제 설계는 제조사 TDS 로 바꿀 것."
+condition = "실온, 건조"
+
+[history]
+"2026-12-16" = "첫 카드 (MOD-012 기본 소재, 대표님 추천안 채택)"

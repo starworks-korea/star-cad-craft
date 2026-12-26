@@ -1,0 +1,11 @@
+swsph | S1b 1D 변형 막대(옆벽) 벽 충돌
+tag s1b
+dx 0.5e-3
+mat 1 rho=8970 e=110e9 nu=0.3
+block part=1 mat=1 lo=0,0,0 hi=4e-3,4e-3,32e-3 v=0,0,-10
+wall n=0,0,1 d=0
+wall n=1,0,0 d=0
+wall n=-1,0,0 d=-4e-3
+wall n=0,1,0 d=0
+wall n=0,-1,0 d=-4e-3
+run t=25e-6 hist=250

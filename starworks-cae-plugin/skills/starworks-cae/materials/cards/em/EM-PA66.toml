@@ -1,0 +1,20 @@
+id = "EM-PA66"
+name = "PA66 (건조) — 유전체"
+model = "SW_030"
+units = "SI"
+status = "문헌값"
+confidential = false
+
+[params]
+EPSR = 3.6
+SIGMA = 1e-12
+MUR = 1.0
+
+[source]
+kind = "문헌"
+refs = ["vonHippel1954"]
+note = "흡습하면 크게 오름(4~7) (저주파·정전기 값)"
+condition = "20 ℃"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

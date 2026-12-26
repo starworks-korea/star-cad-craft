@@ -1,0 +1,23 @@
+id = "COMPACT-GLASS-NCF-444-WET"
+name = "유리 비크림프 직물 444 g/m² 젖은 압축 (국제 시험 표준안 평균)"
+model = "SW_041"
+units = "mm-t-s-N-MPa"
+status = "문헌값"
+confidential = false
+stage = "forming"
+
+[params]
+VF0 = 0.531
+P0 = 0.1
+BB = 0.1044
+VFMAX = 0.70
+WET = 1.0
+
+[source]
+kind = "문헌"
+refs = ["Yong2025"]
+note = "젖은 loading 이상값 뺀 평균 A 3.28 mm, B 9.58 → VF0 0.531, BB 1/B. 건조 카드와 같은 해석."
+condition = "실온, 함침 상태"
+
+[history]
+"2026-12-25" = "첫 카드 (복합소재 물성 스레드, 대표님 12/25 \"기본으로 갖고 있어야\")"

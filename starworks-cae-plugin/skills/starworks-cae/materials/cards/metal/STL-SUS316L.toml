@@ -1,0 +1,52 @@
+id = "STL-SUS316L"
+name = "스테인리스 SUS316L (봉·덩어리)"
+model = "MAT_024"
+units = "mm-t-s-N-MPa"
+status = "규격값"
+confidential = false
+
+[params]
+RO = 8e-9
+E = 193000.0
+PR = 0.29
+SIGY = 175.0
+C = 100.0
+P = 10.0
+
+[curve.LCSS]
+eps = [0.0, 0.002, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 0.8, 1.0]
+sig = [175.0, 187.7659, 228.5044, 266.8669, 347.6724, 437.9469, 505.0567, 560.094, 649.5005, 784.8295, 935.7158, 1017.5807]
+
+[thermal]
+TC = 16.2
+HC = 500.0
+
+[expansion]
+ALPHA = 1.73e-5
+
+[props]
+RM = 480.0
+A = 40.0
+N = 0.38
+K = 1013.8
+
+[contact]
+FS = 0.15
+FD = 0.1
+
+[damping]
+ZETA = 0.02
+
+[cad]
+category = "스테인리스"
+alias = ["SUS316L", "316L bar"]
+
+[source]
+kind = "규격"
+refs = ["ASTMA240", "Jones1989"]
+estimated = ["N", "curve.LCSS", "FS", "FD", "ZETA"]
+note = "SIGY·RM·A 는 JIS G 4303 SUS316L 최솟값. n 은 가정. Cowper–Symonds C = 100 /s, P = 10 는 문헌 대표값 [Jones1989]. 경화 곡선은 추정: n 에서 Hollomon K = Rm·(e/n)^n (목 조건 Considère), Swift σ = K(ε0+εp)^n, ε0 = (SIGY/K)^(1/n) 로 SIGY 에서 시작. K = 1014 MPa, n = 0.38. 마찰 FS·FD·감쇠 ZETA 는 가정(윤활 접촉·사용 응력 수준 대표값). "
+condition = "실온, 준정적"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"

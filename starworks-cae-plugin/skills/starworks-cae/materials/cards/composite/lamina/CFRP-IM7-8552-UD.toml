@@ -1,0 +1,35 @@
+id = "CFRP-IM7-8552-UD"
+name = "탄소/에폭시 IM7/8552 UD (손상 역학 검증 기준 소재, 파괴 에너지 포함)"
+model = "SW_020"
+units = "mm-t-s-N-MPa"
+status = "문헌값"
+confidential = false
+stage = "structural"
+
+[params]
+RO = 1.59e-9
+EA = 171420.0
+EB = 9080.0
+PRBA = 0.01695
+GAB = 5290.0
+TPLY = 0.131
+XT = 2326.2
+XC = 1200.1
+YT = 62.3
+YC = 199.8
+SC = 92.3
+VF = 0.59
+PRCB = 0.5
+GXT = 81.5
+GXC = 106.3
+GYT = 0.2774
+GSL = 0.7879
+
+[source]
+kind = "문헌"
+refs = ["Camanho2007"]
+note = "Camanho 외 2007(NASA 공개본 NTRS 20070035071) 원문 대조함: 탄성·강도·파괴 에너지·장 두께 0.131. 현장 강도(얇은 묻힌 장) YT 160.2·SL 130.2, 바깥 장 101.4·107.0. ν23(PRCB 0.5)은 원문에 없어 가정. YT·SC 는 UD 시편 값 — 묻힌 장은 swcomp micro::insitu 로 현장 강도로 올릴 것. 밀도는 가정."
+condition = "실온, 건조, 준정적"
+
+[history]
+"2026-12-25" = "첫 카드 (복합소재 물성 스레드)"

@@ -1,0 +1,50 @@
+id = "AL-A356-T6"
+name = "알루미늄 주조 A356-T6"
+model = "MAT_024"
+units = "mm-t-s-N-MPa"
+status = "문헌값"
+confidential = false
+
+[params]
+RO = 2.68e-9
+E = 72400.0
+PR = 0.33
+SIGY = 190.0
+
+[curve.LCSS]
+eps = [0.0, 0.002, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 0.8, 1.0]
+sig = [190.0, 214.0161, 239.5742, 252.6686, 271.5129, 286.8612, 296.2729, 303.147, 313.1172, 326.1578, 338.6431, 344.7386]
+
+[thermal]
+TC = 151.0
+HC = 963.0
+
+[expansion]
+ALPHA = 2.14e-5
+
+[props]
+RM = 260.0
+A = 5.0
+N = 0.08
+K = 344.7
+
+[contact]
+FS = 0.15
+FD = 0.1
+
+[damping]
+ZETA = 0.02
+
+[cad]
+category = "알루미늄 주조"
+alias = ["A356", "AC4CH"]
+
+[source]
+kind = "문헌"
+refs = ["ASMH2"]
+estimated = ["N", "SIGY", "RM", "curve.LCSS", "FS", "FD", "ZETA"]
+note = "A356-T6 는 주형·시효 조건에 따라 항복 165~210 — 가운데 대표값(추정). n 은 가정. 경화 곡선은 추정: n 에서 Hollomon K = Rm·(e/n)^n (목 조건 Considère), Swift σ = K(ε0+εp)^n, ε0 = (SIGY/K)^(1/n) 로 SIGY 에서 시작. K = 345 MPa, n = 0.08. 마찰 FS·FD·감쇠 ZETA 는 가정(윤활 접촉·사용 응력 수준 대표값). "
+condition = "실온, 준정적"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"

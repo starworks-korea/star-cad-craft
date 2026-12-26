@@ -1,0 +1,26 @@
+id = "EOS-GRUN-PB"
+name = "납 — Grüneisen 충격 EOS"
+model = "EOS_004"
+units = "SI"
+status = "문헌값"
+confidential = false
+
+[params]
+RO = 11340.0
+C = 2006.0
+S1 = 1.429
+S2 = 0.8506
+S3 = -1.64
+GAMMAO = 2.77
+A = 0.54
+E0 = 0.0
+V0 = 1.0
+
+[source]
+kind = "문헌"
+refs = ["Steinberg1996", "McQueen1970"]
+note = "값은 공개 문헌 표의 대표값을 옮겨 적은 것 — 원문 표와 한 번 대조할 것(대조 전 status 문헌값·검토 전). 강도(편차 응력)는 짝 재료 MAT_015 Johnson–Cook 또는 Steinberg–Guinan(MAT_011) 로."
+condition = "실온 처음 상태, 주 Hugoniot 맞춤"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

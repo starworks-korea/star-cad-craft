@@ -1,0 +1,24 @@
+id = "EM-CFRP-UD-T300"
+name = "CFRP 일방향 T300급 (전도율 이방성)"
+model = "SW_035"
+units = "SI"
+status = "문헌값"
+confidential = false
+
+[params]
+SIGMA1 = 35000.0
+SIGMA2 = 30.0
+SIGMA3 = 3.0
+EPSR1 = 4.0
+EPSR2 = 4.0
+EPSR3 = 4.0
+MUR = 1.0
+
+[source]
+kind = "문헌"
+refs = ["Athanasopoulos2010", "Kim2016"]
+note = "섬유 방향 ≈ 섬유 전도율(≈5.9e4 S/m) × 섬유 부피비 0.6, 직각·두께 방향은 섬유 접촉에 따라 1~100 S/m 범위의 대표값. 계산은 아직 정의만(MOD-007 텐서 σ 전)."
+condition = "실온, Vf 0.6"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

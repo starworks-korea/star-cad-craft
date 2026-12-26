@@ -1,0 +1,22 @@
+id = "EM-AL-6061-T6"
+name = "알루미늄 6061-T6"
+model = "SW_030"
+units = "SI"
+status = "문헌값"
+confidential = false
+
+[params]
+EPSR = 1.0
+SIGMA = 25000000.0
+MUR = 1.0
+ALPHA_R = 0.0037
+TREF = 293.15
+
+[source]
+kind = "문헌"
+refs = ["ASMHandbook2"]
+note = "약 43 % IACS → 2.5e7 S/m."
+condition = "20 ℃"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

@@ -1,0 +1,11 @@
+swsph | S3 판 충돌 스폴: 구리 날판 2 mm → 과녁 6 mm, 200 m/s, 1D 변형(옆 대칭면)
+tag sp
+dx 0.1e-3
+mat 1 rho=8970 e=110e9 nu=0.3 pcut=1.5e9
+block part=1 mat=1 lo=0,0,0 hi=1e-3,1e-3,6e-3
+block part=2 mat=1 lo=0,0,6e-3 hi=1e-3,1e-3,8e-3 v=0,0,-200
+wall n=1,0,0 d=0 sym
+wall n=-1,0,0 d=-1e-3 sym
+wall n=0,1,0 d=0 sym
+wall n=0,-1,0 d=-1e-3 sym
+run t=2.5e-6 hist=100

@@ -1,0 +1,42 @@
+id = "STL-SKD61"
+name = "열간 금형강 SKD61 (HRC 45~50)"
+model = "MAT_001"
+units = "mm-t-s-N-MPa"
+status = "문헌값"
+confidential = false
+
+[params]
+RO = 7.8e-9
+E = 210000.0
+PR = 0.3
+
+[thermal]
+TC = 24.6
+HC = 460.0
+
+[expansion]
+ALPHA = 1.1e-5
+
+[props]
+HARD = "HRC 45~50"
+
+[contact]
+FS = 0.12
+FD = 0.096
+
+[damping]
+ZETA = 0.01
+
+[cad]
+category = "금형강"
+alias = ["SKD61", "H13", "STD61"]
+
+[source]
+kind = "문헌"
+refs = ["ASMH1"]
+estimated = ["FS", "FD", "ZETA"]
+note = "다이캐스팅·열간 단조 금형 탄성값. E·밀도는 H13 대표값. 마찰 FS·FD·감쇠 ZETA 는 가정(윤활 접촉·사용 응력 수준 대표값). "
+condition = "실온"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"

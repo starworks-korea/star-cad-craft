@@ -1,0 +1,42 @@
+id = "STL-NAK80"
+name = "플라스틱 금형강 NAK80 계 (HRC 37~43)"
+model = "MAT_001"
+units = "mm-t-s-N-MPa"
+status = "문헌값"
+confidential = false
+
+[params]
+RO = 7.8e-9
+E = 206000.0
+PR = 0.3
+
+[thermal]
+TC = 41.0
+HC = 460.0
+
+[expansion]
+ALPHA = 1.25e-5
+
+[props]
+HARD = "HRC 37~43"
+
+[contact]
+FS = 0.12
+FD = 0.096
+
+[damping]
+ZETA = 0.01
+
+[cad]
+category = "금형강"
+alias = ["NAK80", "HPM50"]
+
+[source]
+kind = "문헌"
+refs = ["ASMH1"]
+estimated = ["FS", "FD", "ZETA"]
+note = "경면 사출 금형 탄성값. 제조사 값은 TDS 로 바꿀 것 — 여기 E·밀도는 같은 계열 공구강 대표값(추정). 마찰 FS·FD·감쇠 ZETA 는 가정(윤활 접촉·사용 응력 수준 대표값). "
+condition = "실온"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"

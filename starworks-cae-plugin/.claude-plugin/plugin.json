@@ -1,0 +1,11 @@
+{
+  "name": "starworks-cae",
+  "displayName": "Starworks CAE",
+  "version": "0.5.0",
+  "description": "Run Starworks engineering solvers in the chat: read a STEP part, mesh it, pick faces by words, then solve heat transfer and resin cure, composite laminate damage, RTM filling, nonlinear structure and more with bundled programs and material cards.",
+  "author": { "name": "Starworks", "url": "https://starworks-korea.github.io/" },
+  "homepage": "https://github.com/starworks-korea/star-cad-craft/tree/main/cae-skill",
+  "repository": "https://github.com/starworks-korea/star-cad-craft",
+  "license": "LicenseRef-Starworks-CAE-Terms-1.0",
+  "keywords": ["cae", "fea", "simulation", "heat-transfer", "composites", "step", "mesh", "engineering"]
+}

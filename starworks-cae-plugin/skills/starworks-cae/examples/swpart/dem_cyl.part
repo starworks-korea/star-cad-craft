@@ -1,0 +1,8 @@
+swpart | DEM 원통 그릇 분말 채움 — 지름 40 μm, 높이 60 μm, NMC 크기 분포 (단위 μm·μs·pg)
+seed 7
+cyl r=20 h=60 n=96
+fill psd d50=9.35 d10=4.96 d90=16.59 dmin=2 dmax=25 phi=0.30
+export k dem pid=2 rho=4.75 file=powder_des.k
+export lammps rho=4.75 file=powder.data
+export pack rho=4.75 file=powder_pack.txt
+dem settle g=0,0,-0.0 gam=0.05 steps=2000 tag=settle

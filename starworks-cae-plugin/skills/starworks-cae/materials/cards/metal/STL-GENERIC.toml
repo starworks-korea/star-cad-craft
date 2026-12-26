@@ -1,0 +1,32 @@
+id = "STL-GENERIC"
+name = "일반 구조용 강 (선형 탄성 기본값)"
+model = "MAT_001"
+units = "mm-t-s-N-MPa"
+status = "검토 전"
+confidential = false
+
+[params]
+RO = 7.85e-9
+E = 206000.0
+PR = 0.30
+
+[contact]
+FS = 0.15   # 가정: 기름 묻은 강-강 마찰 대표값(0.1~0.2), 마른 면은 0.5 이상 — 실제 조건에 맞게 바꿀 것
+FD = 0.10
+
+[damping]
+ZETA = 0.02  # 가정: 용접 강 구조 사용 응력 수준 2~3 % [Chopra2012] 11.2절 표
+
+[source]
+refs = ["Chopra2012"]
+note = "가정: 탄소강 교과서 대표값(E 200~210 GPa, ν 0.3, ρ 7850 kg/m³). 강종이 정해지면 규격값 카드를 따로 만들 것."
+condition = "실온"
+
+[history]
+"2026-12-16" = "첫 카드"
+"2026-12-16b" = "마찰·감쇠 칸 추가(CONDITIONS.md)"
+"2026-12-25" = "[cad] 분류·별칭 칸 추가 (CAD 기본 소재 목록)"
+
+[cad]
+category = "구조용 강"
+alias = ["Steel generic"]

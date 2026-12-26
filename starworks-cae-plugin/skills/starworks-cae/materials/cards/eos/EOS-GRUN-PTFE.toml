@@ -1,0 +1,26 @@
+id = "EOS-GRUN-PTFE"
+name = "PTFE (테플론) — Grüneisen 충격 EOS"
+model = "EOS_004"
+units = "SI"
+status = "문헌값"
+confidential = false
+
+[params]
+RO = 2150.0
+C = 1841.0
+S1 = 1.707
+S2 = 0.0
+S3 = 0.0
+GAMMAO = 0.59
+A = 0.0
+E0 = 0.0
+V0 = 1.0
+
+[source]
+kind = "문헌"
+refs = ["Marsh1980", "Carter1995"]
+note = "값은 공개 문헌 표의 대표값을 옮겨 적은 것 — 원문 표와 한 번 대조할 것(대조 전 status 문헌값·검토 전). γ0 는 문헌마다 차이가 큼(수지는 0.6~1.6)."
+condition = "실온, Us–up 선형 맞춤 구간 안"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

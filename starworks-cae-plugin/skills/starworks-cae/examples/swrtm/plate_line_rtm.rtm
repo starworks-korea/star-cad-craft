@@ -1,0 +1,7 @@
+rtm plate_line            # 500 × 300 판, 한 변 선 주입 3 bar, 맞은편 변 배출, 유리 NCF 기본 투과율
+mesh rect l=500 w=300 nx=60 ny=36
+thick 4
+vf 0.52
+resin mu=0.15            # Pa·s, 주입 온도의 RTM 에폭시 크기
+inlet line x=0 p=3       # bar 절대 (게이지 2 bar)
+vent line x=500 p=1

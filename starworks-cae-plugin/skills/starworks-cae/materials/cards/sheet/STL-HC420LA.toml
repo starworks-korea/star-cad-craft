@@ -1,0 +1,58 @@
+id = "STL-HC420LA"
+name = "고장력 저합금 강판 HC420LA (HSLA 420)"
+model = "MAT_036"
+units = "mm-t-s-N-MPa"
+status = "규격값"
+confidential = false
+
+[params]
+RO = 7.85e-9
+E = 206000.0
+PR = 0.3
+M = 6.0
+R00 = 1.0
+R45 = 0.9
+R90 = 1.1
+HR = 3.0
+
+[curve.LCID]
+eps = [0.0, 0.002, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 0.8, 1.0]
+sig = [470.0, 476.6036, 497.8824, 517.5643, 556.4277, 595.283, 621.4006, 641.3235, 671.2562, 711.9176, 752.1533, 772.1968]
+
+[curve.FLD]
+e2 = [-0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3]
+e1 = [0.4938, 0.3938, 0.2938, 0.1938, 0.2302, 0.2666, 0.303]
+
+[thermal]
+TC = 50.0
+HC = 470.0
+
+[expansion]
+ALPHA = 1.2e-5
+
+[props]
+RM = 530.0
+A = 17.0
+N = 0.12
+K = 770.7
+
+[contact]
+FS = 0.12
+FD = 0.096
+
+[damping]
+ZETA = 0.02
+
+[cad]
+category = "판재"
+alias = ["HSLA420"]
+
+[source]
+kind = "규격"
+refs = ["EN10268"]
+estimated = ["SIGY", "N", "R00", "R45", "R90", "curve.LCID", "M", "curve.FLD", "FS", "FD", "ZETA"]
+note = "항복 420–520·인장 470–590·A80 ≥ 17 은 EN 10268 범위 가운데 값. n·r 은 가정. 경화 곡선은 추정: n 에서 Hollomon K = Rm·(e/n)^n (목 조건 Considère), Swift σ = K(ε0+εp)^n, ε0 = (SIGY/K)^(1/n) 로 SIGY 에서 시작. K = 771 MPa, n = 0.12. M = 6 는 Barlat 지수 관례값(BCC 6, FCC 8) [Barlat1989]. FLD 는 Keeler–Brazier 식 추정 [Keeler1977]: t = 1.0 mm 기준 FLC0 = (23.3 + 14.13 t)·n/0.21 % → 로그 0.194, 두께가 다르면 다시 계산. 모양은 왼쪽 e1 = FLC0 − e2, 오른쪽 기울기 tan20°. 마찰 FS·FD·감쇠 ZETA 는 가정(윤활 접촉·사용 응력 수준 대표값). "
+condition = "실온, 준정적, 압연 방향 0° 기준"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"

@@ -1,0 +1,50 @@
+id = "CU-C2600-O"
+name = "황동 C2600 (70/30, 어닐링)"
+model = "MAT_024"
+units = "mm-t-s-N-MPa"
+status = "문헌값"
+confidential = false
+
+[params]
+RO = 8.53e-9
+E = 110000.0
+PR = 0.33
+SIGY = 105.0
+
+[curve.LCSS]
+eps = [0.0, 0.002, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 0.8, 1.0]
+sig = [105.0, 111.9869, 135.7468, 159.6975, 213.6418, 277.8921, 327.7015, 369.6293, 439.5337, 548.9736, 675.3676, 745.631]
+
+[thermal]
+TC = 120.0
+HC = 375.0
+
+[expansion]
+ALPHA = 2e-5
+
+[props]
+RM = 330.0
+A = 55.0
+N = 0.45
+K = 741.3
+
+[contact]
+FS = 0.15
+FD = 0.1
+
+[damping]
+ZETA = 0.02
+
+[cad]
+category = "구리 합금"
+alias = ["Brass", "C26000", "C2600"]
+
+[source]
+kind = "문헌"
+refs = ["ASMH2"]
+estimated = ["N", "SIGY", "RM", "curve.LCSS", "FS", "FD", "ZETA"]
+note = "C26000 어닐링은 결정 크기에 따라 항복 75~150·인장 300~360 — 가운데 대표값(추정). n 은 가정. 경화 곡선은 추정: n 에서 Hollomon K = Rm·(e/n)^n (목 조건 Considère), Swift σ = K(ε0+εp)^n, ε0 = (SIGY/K)^(1/n) 로 SIGY 에서 시작. K = 741 MPa, n = 0.45. 마찰 FS·FD·감쇠 ZETA 는 가정(윤활 접촉·사용 응력 수준 대표값). "
+condition = "실온, 준정적"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"

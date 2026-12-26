@@ -1,0 +1,44 @@
+id = "AL-ADC12"
+name = "알루미늄 다이캐스팅 ADC12"
+model = "MAT_024"
+units = "mm-t-s-N-MPa"
+status = "규격값"
+confidential = false
+
+[params]
+RO = 2.7e-9
+E = 71000.0
+PR = 0.33
+SIGY = 154.0
+
+[thermal]
+TC = 96.0
+HC = 963.0
+
+[expansion]
+ALPHA = 2.1e-5
+
+[props]
+RM = 228.0
+A = 1.4
+
+[contact]
+FS = 0.15
+FD = 0.1
+
+[damping]
+ZETA = 0.02
+
+[cad]
+category = "알루미늄 주조"
+alias = ["ADC12", "A383"]
+
+[source]
+kind = "규격"
+refs = ["JISH5302"]
+estimated = ["FS", "FD", "ZETA"]
+note = "SIGY 154·RM 228·A 1.4 % 는 JIS H 5302 참고 대표값(시험편 기준, 실제 주물은 기공으로 더 낮음). 취성에 가까워 경화 곡선 없음. 마찰 FS·FD·감쇠 ZETA 는 가정(윤활 접촉·사용 응력 수준 대표값). "
+condition = "실온, 준정적"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"

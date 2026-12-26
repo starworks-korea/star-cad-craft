@@ -1,0 +1,44 @@
+id = "RUB-TPU-95A"
+name = "열가소성 폴리우레탄 TPU 95 Shore A"
+model = "MAT_027"
+units = "mm-t-s-N-MPa"
+status = "가정"
+confidential = false
+
+[params]
+RO = 1.22e-9
+PR = 0.4995
+A = 5.8439
+B = 1.461
+
+[thermal]
+TC = 0.2
+HC = 1900.0
+
+[expansion]
+ALPHA = 2e-4
+
+[props]
+SHORE_A = 95.0
+E0 = 43.829
+
+[contact]
+FS = 0.6
+FD = 0.48
+
+[damping]
+ZETA = 0.1
+
+[cad]
+category = "고무"
+alias = ["TPU", "TPU95"]
+
+[source]
+kind = "가정"
+refs = ["Gent1958", "Mooney1940", "Rivlin1948"]
+estimated = ["A", "B", "RO", "FS", "FD", "ZETA"]
+note = "쇼어 95 는 Gent 식이 크게 벗어날 수 있음 — 반드시 시험으로 바꿀 것. 가정·추정: 쇼어 A 95 → 작은 변형 영률 E0 = 43.83 MPa (Gent 식 E = 0.0981(56 + 7.62336 S)/(0.137505(254 − 2.54 S)) [Gent1958]), 비압축 G = E0/3, Mooney–Rivlin C10 + C01 = G/2, 나눔 C01/C10 = 0.25 는 관례 가정. 큰 변형(>50 %)은 실제 단축·등이축 시험으로 다시 맞출 것(SW_001·스킬 sojae-mulseong-fit). 밀도는 배합(카본 충전) 대표값. 고무 마찰은 마른 면 가정. "
+condition = "실온, 준정적, 거의 비압축"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"

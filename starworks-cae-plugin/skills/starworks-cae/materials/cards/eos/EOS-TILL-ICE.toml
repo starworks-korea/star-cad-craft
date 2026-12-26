@@ -1,0 +1,29 @@
+id = "EOS-TILL-ICE"
+name = "얼음 (우박·조류 충돌 대체) — Tillotson"
+model = "SW_060"
+units = "SI"
+status = "문헌값"
+confidential = false
+
+[params]
+RO = 917.0
+SA = 0.3
+SB = 0.1
+A = 9470000000.0
+B = 9470000000.0
+ESUB0 = 10000000.0
+ALPHA = 10.0
+BETA = 5.0
+EIV = 773000.0
+ECV = 3040000.0
+E0 = 0.0
+V0 = 1.0
+
+[source]
+kind = "문헌"
+refs = ["Benz1999", "Tillotson1962"]
+note = "값은 공개 문헌 표의 대표값을 옮겨 적은 것 — 원문 표와 한 번 대조할 것(대조 전 status 문헌값·검토 전)."
+condition = "처음 상태 e=0"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

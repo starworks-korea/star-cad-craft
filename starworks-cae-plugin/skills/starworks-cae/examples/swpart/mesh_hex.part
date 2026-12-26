@@ -1,0 +1,4 @@
+swpart | 격자 → 입자 (요소 하나에 3×3×3 = 27 개, 부피 보존) — Abaqus 변환·LS-DYNA DEFINE_DE_MESH_VOLUME 과 같은 생각
+mesh hex.inp
+fill mesh n=3
+export k sph pid=3 file=hex_sph.k

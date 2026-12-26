@@ -1,0 +1,30 @@
+id = "RES-HEXCEL-8552"
+name = "HexPly 8552 에폭시 수지(항공 프리프레그) — 점도·Tg·반응열"
+model = "SW_042"
+units = "mm-t-s-N-MPa"
+status = "문헌값"
+confidential = false
+stage = "curing"
+
+[params]
+HR = 600.0          # J/g (측정 평균 598 동적 / 564 등온)
+TG0 = -7.0
+TGINF = 250.0
+LAM = 0.78
+AMU = 7.5e-17       # 7.5e-11 Pa·s
+EMU = 81908.0
+AMU2 = 4.81e-8      # 4.81e-2 Pa·s
+EMU2 = 13228.0
+AGEL = 0.545
+VA = 2.466
+VB = 0.0
+MUMAX = 1.0         # 1e6 Pa·s
+
+[source]
+kind = "문헌"
+refs = ["VanEe2009", "GongadzeBristol"]
+note = "Convergent 의 8552 물성 문서(NIAR 공개) COMPRO model 5 점도·DiBenedetto Tg 값. 점도 꼴 η = [η01·e^(E1/RT) + η02·e^(E2/RT)]·(αg/(αg−α))^(A+Bα+Cα²), η ≥ ηmax 면 ηmax 를 Bristol 논문 표 1·3 으로 대조함(같은 값) = 우리 SW_042 꼴과 같음. 반응열: Van Ee 600 J/g, Bristol 논문은 497 J/g 사용. DiBenedetto λ 는 Van Ee 표 0.78, Bristol 본문 0.435 로 서로 달라 0.78 을 두되 확인 필요. 경화식(model 15)은 항 4개·확산 항이 우리 SW_042 꼴과 달라 넣지 않음(A1·A2 비움). 열전도 0.148 W/mK, 수지 밀도 1301 kg/m³ 은 원문 참고."
+condition = "경화 전 수지, 전단 점도"
+
+[history]
+"2026-12-25" = "첫 카드 (복합소재 물성 스레드, 대표님 12/25 \"기본으로 갖고 있어야\")"

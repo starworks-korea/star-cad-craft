@@ -1,0 +1,54 @@
+id = "AL-5052-H32"
+name = "알루미늄 5052-H32 판재"
+model = "MAT_036"
+units = "mm-t-s-N-MPa"
+status = "문헌값"
+confidential = false
+
+[params]
+RO = 2.68e-9
+E = 70300.0
+PR = 0.33
+M = 8.0
+R00 = 0.7
+R45 = 0.75
+R90 = 0.75
+HR = 3.0
+
+[curve.LCID]
+eps = [0.0, 0.002, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 0.8, 1.0]
+sig = [193.0, 196.9051, 208.5627, 218.5378, 237.0258, 254.6779, 266.2995, 275.0835, 288.1915, 305.8862, 323.3192, 331.9854]
+
+[thermal]
+TC = 138.0
+HC = 880.0
+
+[expansion]
+ALPHA = 2.38e-5
+
+[props]
+RM = 228.0
+A = 12.0
+N = 0.12
+K = 331.5
+
+[contact]
+FS = 0.15
+FD = 0.12
+
+[damping]
+ZETA = 0.02
+
+[cad]
+category = "판재"
+alias = ["A5052", "5052"]
+
+[source]
+kind = "문헌"
+refs = ["ASMH2"]
+estimated = ["N", "R00", "R45", "R90", "curve.LCID", "M", "FS", "FD", "ZETA"]
+note = "SIGY 193·RM 228·E 70.3 GPa 는 ASM 핸드북 대표값. n·r 은 가정. 경화 곡선은 추정: n 에서 Hollomon K = Rm·(e/n)^n (목 조건 Considère), Swift σ = K(ε0+εp)^n, ε0 = (SIGY/K)^(1/n) 로 SIGY 에서 시작. K = 332 MPa, n = 0.12. M = 8 는 Barlat 지수 관례값(BCC 6, FCC 8) [Barlat1989]. 마찰 FS·FD·감쇠 ZETA 는 가정(윤활 접촉·사용 응력 수준 대표값). "
+condition = "실온, 준정적, 압연 방향 0° 기준"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"

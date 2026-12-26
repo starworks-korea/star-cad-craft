@@ -1,0 +1,43 @@
+id = "FE-FC250"
+name = "회주철 FC250"
+model = "MAT_001"
+units = "mm-t-s-N-MPa"
+status = "규격값"
+confidential = false
+
+[params]
+RO = 7.2e-9
+E = 110000.0
+PR = 0.26
+
+[thermal]
+TC = 46.0
+HC = 490.0
+
+[expansion]
+ALPHA = 1.05e-5
+
+[props]
+RM = 250.0
+A = 0.5
+
+[contact]
+FS = 0.15
+FD = 0.12
+
+[damping]
+ZETA = 0.02
+
+[cad]
+category = "주철"
+alias = ["FC250", "GC250", "Gray iron"]
+
+[source]
+kind = "규격"
+refs = ["JISG5501", "ASMH1"]
+estimated = ["FS", "FD", "ZETA"]
+note = "RM ≥ 250 은 JIS G 5501. E 는 회주철 100~120 GPa 범위의 가운데(인장·압축 비대칭, 응력에 따라 E 가 줄어듦). 항복이 뚜렷하지 않아 탄성만. 마찰 FS·FD·감쇠 ZETA 는 가정(윤활 접촉·사용 응력 수준 대표값). "
+condition = "실온"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"

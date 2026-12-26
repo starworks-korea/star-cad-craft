@@ -1,0 +1,9 @@
+infusion strip            # 진공 인퓨전: 주입구 대기 1 bar, 배출구 진공 0.05 bar, 가장자리 레이스트래킹 띠
+mesh rect l=800 w=200 nx=80 ny=20
+thick 3
+vf 0.5
+perm k1=3e-11 k2=2e-11
+region y 195 200 k1=3e-10 k2=3e-10    # 가장자리 틈(레이스트래킹)
+resin mu=0.3
+inlet line x=0 p=1
+vent x=800 y=100 p=0.05

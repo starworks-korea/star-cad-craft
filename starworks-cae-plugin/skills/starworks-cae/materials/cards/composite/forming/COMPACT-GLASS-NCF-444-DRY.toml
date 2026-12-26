@@ -1,0 +1,23 @@
+id = "COMPACT-GLASS-NCF-444-DRY"
+name = "유리 비크림프 직물 444 g/m² 건조 압축 (국제 시험 표준안 평균)"
+model = "SW_041"
+units = "mm-t-s-N-MPa"
+status = "문헌값"
+confidential = false
+stage = "forming"
+
+[params]
+VF0 = 0.532
+P0 = 0.1
+BB = 0.1164
+VFMAX = 0.70
+WET = 0.0
+
+[source]
+kind = "문헌"
+refs = ["Yong2025"]
+note = "10장 두께 t = A·(σ/1 bar)^(−1/B), 건조 loading 이상값 뺀 평균 A 3.27 mm, B 8.59 → VF0 = 10·444/(2550·3.27e3)… = 0.532, BB = 1/B. 지수 부호 해석(−1/B)은 우리 해석 — 1 bar 에서 Vf 0.53, 5 bar 0.64 로 상식 범위."
+condition = "실온, 1 mm/min 안팎, 10장"
+
+[history]
+"2026-12-25" = "첫 카드 (복합소재 물성 스레드, 대표님 12/25 \"기본으로 갖고 있어야\")"

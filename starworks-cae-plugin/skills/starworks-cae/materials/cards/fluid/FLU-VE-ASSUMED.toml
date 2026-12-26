@@ -1,0 +1,24 @@
+id = "FLU-VE-ASSUMED"
+name = "비닐에스터 일반 (가정값)"
+model = "SW_010"
+units = "SI"
+status = "가정"
+confidential = false
+
+[params]
+RHO = 1050.0
+SIGMA = 0.035
+THETA = 45.0
+LAW = "NEWTON"
+ETA0 = 0.37
+SHIFT = "ARRHENIUS"
+TREF = 298.15
+EA = 50000.0
+
+[source]
+refs = []
+note = "가정: 일반 등급 TDS 범위(수백 mPa·s), EA 는 액상 열경화 수지 흔한 범위 40~70 kJ/mol 가운데 값. 실제 수지 TDS·점도계 측정값으로 바꿀 것(127 출처표 P2·P3)."
+condition = "25 ℃ 기준"
+
+[history]
+"2026-12-16" = "coatflow Resin 기본값(vinylester)에서 옮김"

@@ -1,0 +1,9 @@
+# Sod 충격파관 (Sod 1978) — 무차원 값, 정확한 리만 풀이와 비교됨
+gas gamma=1.4
+tube L=1 n=400
+split x=0.5
+state left rho=1 u=0 p=1
+state right rho=0.125 u=0 p=0.1
+bc left open right open
+tend 0.2
+out n=4

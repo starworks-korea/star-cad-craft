@@ -1,0 +1,50 @@
+id = "STL-SCM440-QT"
+name = "크롬몰리브덴강 SCM440 (담금질·뜨임)"
+model = "MAT_024"
+units = "mm-t-s-N-MPa"
+status = "규격값"
+confidential = false
+
+[params]
+RO = 7.85e-9
+E = 205000.0
+PR = 0.29
+SIGY = 835.0
+
+[curve.LCSS]
+eps = [0.0, 0.002, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 0.8, 1.0]
+sig = [835.0, 862.6623, 923.3268, 964.0642, 1028.7246, 1084.1201, 1118.7135, 1144.1657, 1181.2714, 1230.0288, 1276.856, 1299.7515]
+
+[thermal]
+TC = 42.6
+HC = 473.0
+
+[expansion]
+ALPHA = 1.22e-5
+
+[props]
+RM = 980.0
+A = 12.0
+N = 0.08
+K = 1299.3
+
+[contact]
+FS = 0.15
+FD = 0.1
+
+[damping]
+ZETA = 0.02
+
+[cad]
+category = "기계 구조용 강"
+alias = ["SCM440", "SCM4", "AISI 4140", "42CrMo4"]
+
+[source]
+kind = "규격"
+refs = ["JISG4053"]
+estimated = ["N", "curve.LCSS", "FS", "FD", "ZETA"]
+note = "SIGY ≥ 835·RM ≥ 980·A ≥ 12 는 JIS G 4053 담금질·뜨임 최솟값. n 은 가정. 경화 곡선은 추정: n 에서 Hollomon K = Rm·(e/n)^n (목 조건 Considère), Swift σ = K(ε0+εp)^n, ε0 = (SIGY/K)^(1/n) 로 SIGY 에서 시작. K = 1299 MPa, n = 0.08. 마찰 FS·FD·감쇠 ZETA 는 가정(윤활 접촉·사용 응력 수준 대표값). "
+condition = "실온, 준정적"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"

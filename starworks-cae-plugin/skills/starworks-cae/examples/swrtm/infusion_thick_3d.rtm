@@ -1,0 +1,12 @@
+rtm infusion_thick_3d
+# 4단계 예제: 두꺼운 적층(12 mm) 진공 인퓨전, 윗면 분배 매체 → 바닥(금형 쪽)이 늦게 차는 앞뒤 차이
+# 투과율 = 기본 카드(유리 NCF 444), 두께 방향 K3 기본 = K2/10
+mesh rect l=400 w=200 nx=40 ny=10
+thick 12
+vf 0.5
+resin mu=0.2
+medium h=0.8 k=5e-9 phi=0.8 x 0 350
+solid layers=6 mlayers=1
+inlet line x=0 p=1 side=top
+vent line x=400 p=0.05
+probe x=200 y=100

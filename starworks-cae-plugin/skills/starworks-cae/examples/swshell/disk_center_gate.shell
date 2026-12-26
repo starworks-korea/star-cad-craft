@@ -1,0 +1,6 @@
+# 원판 가운데 게이트, 뉴턴 (검증 V1 꼴, 큰 격자 4921 절점)
+shell disk_newton
+mesh disk r=60 n=40
+thick 2
+visc newton eta=1000
+gate x=0 y=0 q=20

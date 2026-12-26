@@ -1,0 +1,29 @@
+id = "EOS-JWL-COMPB"
+name = "Composition B (ρ 1.717) — JWL 연소 생성물"
+model = "EOS_002"
+units = "SI"
+status = "문헌값"
+confidential = false
+
+[params]
+RO = 1717.0
+A = 524200000000.0
+B = 7678000000.0
+R1 = 4.2
+R2 = 1.1
+OMEG = 0.34
+E0 = 8500000000.0
+V0 = 1.0
+[pair]
+MODEL = "MAT_008"
+D = 7980.0
+PCJ = 29500000000.0
+
+[source]
+kind = "문헌"
+refs = ["Dobratz1985"]
+note = "값은 공개 문헌 표의 대표값을 옮겨 적은 것 — 원문 표와 한 번 대조할 것(대조 전 status 문헌값·검토 전). 짝 MAT_008 고폭약 연소: D = 7980 m/s, PCJ = 2.95e+10 Pa ([pair] 표). 폭풍 하중을 만드는 입력 — 구조 쪽 피해 평가용."
+condition = "CJ 상태 기준, 원통 시험 맞춤"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

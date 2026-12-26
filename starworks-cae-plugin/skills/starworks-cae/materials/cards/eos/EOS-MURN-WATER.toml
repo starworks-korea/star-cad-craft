@@ -1,0 +1,21 @@
+id = "EOS-MURN-WATER"
+name = "물 — Murnaghan(Tait) 약압축 (SPH·ALE 물)"
+model = "EOS_019"
+units = "SI"
+status = "교재값"
+confidential = false
+
+[params]
+RO = 1000.0
+GAMMA = 7.15
+K0 = 300000000.0
+V0 = 1.0
+
+[source]
+kind = "문헌"
+refs = ["Monaghan1994", "Cole1948"]
+note = "γ=7.15, K0=3.0e8 Pa (Cole 의 Tait 물 상수 근처, ρ0c0²/γ ≈ 3.06e8). 약압축 SPH 에서는 c0 를 낮춰 K0 를 줄여 씀."
+condition = "20 ℃, 1 기압"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

@@ -1,0 +1,31 @@
+id = "FLU-WATER-20C"
+name = "물 20 ℃"
+model = "SW_010"
+units = "SI"
+status = "교재값"
+confidential = false
+
+[params]
+RHO = 998.2
+SIGMA = 0.0728
+THETA = 90.0
+LAW = "NEWTON"
+ETA0 = 0.001002
+SHIFT = "NONE"
+TREF = 293.15
+[thermal]
+K = 0.598
+CP = 4182.0
+BETA = 2.07e-4
+
+[eos]
+CARD = "EOS-GRUN-WATER"
+
+[source]
+kind = "문헌"
+refs = ["White2011", "Incropera2007"]
+note = "μ 1.002 mPa·s, σ 0.0728 N/m, k 0.598, cp 4182. 압축성이 필요하면 [eos] 카드."
+condition = "20 ℃, 1 기압"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

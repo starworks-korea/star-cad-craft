@@ -1,0 +1,54 @@
+id = "TI-GR2-SHEET"
+name = "순 티타늄 2종 (CP-Ti Gr.2) 판재"
+model = "MAT_036"
+units = "mm-t-s-N-MPa"
+status = "규격값"
+confidential = false
+
+[params]
+RO = 4.51e-9
+E = 105000.0
+PR = 0.34
+M = 6.0
+R00 = 2.5
+R45 = 3.0
+R90 = 3.5
+HR = 3.0
+
+[curve.LCID]
+eps = [0.0, 0.002, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 0.8, 1.0]
+sig = [275.0, 281.3494, 300.8906, 318.173, 351.2244, 383.7337, 405.55, 422.2324, 447.4122, 481.905, 516.4122, 533.7495]
+
+[thermal]
+TC = 16.4
+HC = 523.0
+
+[expansion]
+ALPHA = 8.6e-6
+
+[props]
+RM = 345.0
+A = 20.0
+N = 0.15
+K = 532.8
+
+[contact]
+FS = 0.2
+FD = 0.16
+
+[damping]
+ZETA = 0.02
+
+[cad]
+category = "판재"
+alias = ["CP-Ti", "TP340"]
+
+[source]
+kind = "규격"
+refs = ["ASTMB265"]
+estimated = ["N", "R00", "R45", "R90", "E", "M", "curve.LCID", "M", "FS", "FD", "ZETA"]
+note = "SIGY·RM·A 는 ASTM B265 Gr.2 최솟값. HCP 라 r 이 큼 — r·n 은 가정. 경화 곡선은 추정: n 에서 Hollomon K = Rm·(e/n)^n (목 조건 Considère), Swift σ = K(ε0+εp)^n, ε0 = (SIGY/K)^(1/n) 로 SIGY 에서 시작. K = 533 MPa, n = 0.15. M = 6 는 Barlat 지수 관례값(BCC 6, FCC 8) [Barlat1989]. 마찰 FS·FD·감쇠 ZETA 는 가정(윤활 접촉·사용 응력 수준 대표값). "
+condition = "실온, 준정적, 압연 방향 0° 기준"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"

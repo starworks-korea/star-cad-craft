@@ -1,0 +1,26 @@
+id = "COH-T300-977-2-DCB"
+name = "T300/977-2 층간 응집 — DCB(모드 I) 검증 기준"
+model = "MAT_138"
+units = "mm-t-s-N-MPa"
+status = "문헌값"
+confidential = false
+stage = "structural"
+
+[params]
+RO = 1.55e-9
+EN = 1.0e6
+ET = 1.0e6
+GIC = 0.268
+GIIC = 0.268
+XMU = 1.0
+T = 45.0
+S = 45.0
+
+[source]
+kind = "문헌"
+refs = ["CamanhoDavila2002"]
+note = "NASA/TM-2002-211737 표 1 DCB 값(파괴·에너지 흡수 스레드가 옮겨 줌): 장 E11 150 GPa, E22 11, G12 6, ν12 0.25, GIC 0.268 kJ/m², 층간 강도 45 MPa. 모드 I 시험만이라 GIIC=GIC·S=T·XMU 1 은 가정(모드 I 결과에 영향 없음). 벌점 강성·밀도 가정."
+condition = "DCB, 실온"
+
+[history]
+"2026-12-25" = "첫 카드 (복합소재 물성 스레드)"

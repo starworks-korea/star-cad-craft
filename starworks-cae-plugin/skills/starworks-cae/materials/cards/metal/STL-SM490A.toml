@@ -1,0 +1,52 @@
+id = "STL-SM490A"
+name = "용접 구조용 강 SM490A"
+model = "MAT_024"
+units = "mm-t-s-N-MPa"
+status = "규격값"
+confidential = false
+
+[params]
+RO = 7.85e-9
+E = 206000.0
+PR = 0.3
+SIGY = 325.0
+C = 40.4
+P = 5.0
+
+[curve.LCSS]
+eps = [0.0, 0.002, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 0.8, 1.0]
+sig = [325.0, 342.3509, 386.9227, 420.9359, 480.2823, 535.6293, 572.1182, 599.8732, 641.6866, 699.0291, 756.6395, 785.7081]
+
+[thermal]
+TC = 50.0
+HC = 470.0
+
+[expansion]
+ALPHA = 1.2e-5
+
+[props]
+RM = 490.0
+A = 22.0
+N = 0.17
+K = 785.0
+
+[contact]
+FS = 0.15
+FD = 0.1
+
+[damping]
+ZETA = 0.02
+
+[cad]
+category = "구조용 강"
+alias = ["SM490", "SM355"]
+
+[source]
+kind = "규격"
+refs = ["JISG3106", "Jones1989"]
+estimated = ["N", "A", "curve.LCSS", "FS", "FD", "ZETA"]
+note = "SIGY ≥ 325 (두께 ≤ 16), RM 490–610 최솟값은 JIS G 3106. n·A 는 가정. Cowper–Symonds C = 40.4 /s, P = 5 는 문헌 대표값 [Jones1989]. 경화 곡선은 추정: n 에서 Hollomon K = Rm·(e/n)^n (목 조건 Considère), Swift σ = K(ε0+εp)^n, ε0 = (SIGY/K)^(1/n) 로 SIGY 에서 시작. K = 785 MPa, n = 0.17. 마찰 FS·FD·감쇠 ZETA 는 가정(윤활 접촉·사용 응력 수준 대표값). "
+condition = "실온, 준정적"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"

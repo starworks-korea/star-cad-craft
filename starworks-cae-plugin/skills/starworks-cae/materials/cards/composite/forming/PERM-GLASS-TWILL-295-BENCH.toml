@@ -1,0 +1,23 @@
+id = "PERM-GLASS-TWILL-295-BENCH"
+name = "유리 2/2 능직 295 g/m² 면내 투과율 (국제 벤치마크 평균)"
+model = "SW_040"
+units = "mm-t-s-N-MPa"
+status = "문헌값"
+confidential = false
+stage = "forming"
+
+[params]
+KA1 = 5.8195e-3
+KB1 = -9.899
+KA2 = 5.3491e-3
+KB2 = -13.156
+VFREF = 0.50
+
+[source]
+kind = "문헌"
+refs = ["May2019"]
+note = "표 7 값, #1·#19 뺀 평균: Vf 0.463/0.501/0.540 에서 K1 5.98/4.04/2.79, K2 1.24/0.70/0.45 (×1e-11 m²). 지수 꼴은 우리 맞춤. K2 cv 50 % 넘음."
+condition = "실리콘 기름 100 cSt, 실온, 방사 주입"
+
+[history]
+"2026-12-25" = "첫 카드 (복합소재 물성 스레드, 대표님 12/25 \"기본으로 갖고 있어야\")"

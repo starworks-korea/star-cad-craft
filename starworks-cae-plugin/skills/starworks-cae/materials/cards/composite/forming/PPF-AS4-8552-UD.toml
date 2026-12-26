@@ -1,0 +1,23 @@
+id = "PPF-AS4-8552-UD"
+name = "AS4/8552 UD 프리프레그(경화 전) 성형 — 마찰 범위"
+model = "SW_043"
+units = "mm-t-s-N-MPa"
+status = "문헌값"
+confidential = false
+stage = "forming"
+
+[params]
+TPLY = 0.221
+
+[pair]
+structural = ""   # 같은 AS4/8552 경화 후 장 카드가 아직 없음(IM7/8552 는 섬유가 달라 짝 아님)
+carry = ["fiber_dir", "thickness", "shear_angle", "cure"]
+
+[source]
+kind = "문헌"
+refs = ["Aveiga2023"]
+note = "당김 시험 0.5~2 bar, 40·60 ℃, 1~10 mm/min. 층간 μ 0.06(60 ℃·2 bar·1 mm/min) ~ 1.31(40 ℃·0.5 bar·10 mm/min), 금형–장 0.07 ~ 0.86. 온도 오르고 압력 오르고 느릴수록 작음(Hersey 수 η·v/p 에 따름). 한 값으로 쓰지 말고 성형 조건마다 고를 것. 수지 점도는 η = 2.06e-10·exp(7.94e4/RT) Pa·s 로 맞춤(원문). 곡선 LCFPP 는 원문 표 1 대조 뒤 넣음."
+condition = "경화 전, Vf 57 %"
+
+[history]
+"2026-12-25" = "첫 카드 (복합소재 물성 스레드, 대표님 12/25 \"기본으로 갖고 있어야\")"

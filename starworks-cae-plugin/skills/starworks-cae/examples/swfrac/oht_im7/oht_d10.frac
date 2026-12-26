@@ -1,0 +1,7 @@
+# IM7/8552 [90/0/±45]3s 구멍 판 인장, W/D=6, L=2W (Camanho, Maimí, Dávila 2007, NASA 20070035071 표 1·2·5·8)
+# 소재 값은 기본값(=위 논문 값, 매립 얇은 플라이 in-situ YT=160.2 SL=130.2). GMC(G2-)는 논문에 없어 가정 1.31 N/mm.
+*OHT D=10 W=60
+*LAYUP 90 0.25 0 0.25 45 0.25 -45 0.25
+*SOFT EXP
+*EXPLICIT SLOW=0.1
+*COMPARE EXP=373.7 REF=405.6

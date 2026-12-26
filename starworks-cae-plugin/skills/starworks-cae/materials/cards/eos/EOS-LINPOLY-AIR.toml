@@ -1,0 +1,27 @@
+id = "EOS-LINPOLY-AIR"
+name = "공기 — 선형 다항식 감마 법칙 (C4=C5=0.4)"
+model = "EOS_001"
+units = "SI"
+status = "교재값"
+confidential = false
+
+[params]
+RO = 1.225
+C0 = 0.0
+C1 = 0.0
+C2 = 0.0
+C3 = 0.0
+C4 = 0.4
+C5 = 0.4
+C6 = 0.0
+E0 = 253312.5
+V0 = 1.0
+
+[source]
+kind = "문헌"
+refs = ["LSDYNA-TH"]
+note = "E0 = p/(γ−1) = 101325/0.4 = 253312.5 J/m³ → 1 기압. 폭풍(ALE 공기) 기본 조합."
+condition = "1 기압"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

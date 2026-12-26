@@ -1,0 +1,13 @@
+swsph | F3 고점도 수지 퍼짐: μ 10 Pa·s, 0.1 × 0.1 m 기둥, 붙는 바닥, 앞머리 vs Huppert 1982
+tag resin
+dx 5e-3
+opt av=0.05,0 as=0 delta=0.1
+fluid 1 rho=1000 c0=10 gamma=7 mu=10
+gravity 0,0,-9.81
+wall n=0,0,1 d=0 noslip
+wall n=1,0,0 d=0 sym
+wall n=0,1,0 d=0 sym
+wall n=0,-1,0 d=-0.015 sym
+block part=1 mat=1 lo=0,0,0 hi=0.1,0.015,0.1
+hydrostatic zs=0.1
+run t=6 hist=60

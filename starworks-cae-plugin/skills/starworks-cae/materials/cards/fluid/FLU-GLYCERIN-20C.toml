@@ -1,0 +1,26 @@
+id = "FLU-GLYCERIN-20C"
+name = "글리세린 20 ℃ (점성 검증 유체)"
+model = "SW_010"
+units = "SI"
+status = "교재값"
+confidential = false
+
+[params]
+RHO = 1261.0
+SIGMA = 0.0634
+LAW = "NEWTON"
+ETA0 = 1.41
+SHIFT = "NONE"
+TREF = 293.15
+[thermal]
+K = 0.285
+CP = 2430.0
+
+[source]
+kind = "문헌"
+refs = ["White2011"]
+note = "μ 1.41 Pa·s. 온도 의존이 매우 큼(25 ℃ 0.95 Pa·s)."
+condition = "20 ℃"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

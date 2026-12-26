@@ -1,0 +1,26 @@
+id = "EOS-NASG-WATER-LIQ"
+name = "물(액체) — NASG"
+model = "SW_062"
+units = "SI"
+status = "문헌값"
+confidential = false
+
+[params]
+RO = 1000.0
+GAMMA = 1.19
+PINF = 702800000.0
+B = 0.000661
+Q = -1177788.0
+E0 = 3.145851e+08   # 1 기압이 되도록 맞춘 값
+V0 = 1.0
+[thermal]
+CV = 3610.0
+
+[source]
+kind = "문헌"
+refs = ["LeMetayer2016"]
+note = "E0 는 처음 밀도에서 1 기압이 되게 맞춤. 값은 공개 문헌 표의 대표값을 옮겨 적은 것 — 원문 표와 한 번 대조할 것(대조 전 status 문헌값·검토 전). cv = 3610 J/(kg·K) 는 [thermal] CV 에."
+condition = "300~500 K 포화선 맞춤"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

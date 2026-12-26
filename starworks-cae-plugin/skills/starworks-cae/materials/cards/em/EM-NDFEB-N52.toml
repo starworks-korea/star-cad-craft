@@ -1,0 +1,26 @@
+id = "EM-NDFEB-N52"
+name = "소결 NdFeB N52"
+model = "SW_032"
+units = "SI"
+status = "문헌값"
+confidential = false
+
+[params]
+BR = 1.44
+MUR = 1.05
+MX = 0.0
+MY = 0.0
+MZ = 1.0
+HCJ = 876000.0
+ALPHA_BR = -0.12
+BETA_HCJ = -0.6
+TREF = 293.15
+
+[source]
+kind = "문헌"
+refs = ["IEC60404-8-1"]
+note = "Br 1.42~1.47 T, Hcj ≥ 876 kA/m(11 kOe)."
+condition = "20 ℃ 기준, 최고 사용 60 ℃"
+
+[history]
+"2026-12-25" = "첫 카드 (EOS·유동·전자기 물성 스레드)"

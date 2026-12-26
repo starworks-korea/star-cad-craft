@@ -1,0 +1,14 @@
+swsph | F2 댐 붕괴: 물기둥 a 0.1 × H 0.2 m, 앞머리 속도 vs Martin–Moyce·Lobovský 실험
+tag dambreak
+dx 5e-3
+opt av=0.05,0 as=0 delta=0.1
+fluid 1 rho=1000 c0=20 gamma=7
+gravity 0,0,-9.81
+block part=1 mat=1 lo=0,0,0 hi=0.1,0.015,0.2
+wall n=0,0,1 d=0 sym
+wall n=1,0,0 d=0 sym
+wall n=-1,0,0 d=-0.6 sym
+wall n=0,1,0 d=0 sym
+wall n=0,-1,0 d=-0.015 sym
+hydrostatic zs=0.2
+run t=0.45 hist=45

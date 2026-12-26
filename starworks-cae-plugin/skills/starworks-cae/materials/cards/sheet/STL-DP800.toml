@@ -1,0 +1,58 @@
+id = "STL-DP800"
+name = "AHSS 이상 조직강 DP 500/800 (DP780) 판재"
+model = "MAT_036"
+units = "mm-t-s-N-MPa"
+status = "규격값"
+confidential = false
+
+[params]
+RO = 7.85e-9
+E = 206000.0
+PR = 0.3
+M = 6.0
+R00 = 0.85
+R45 = 0.9
+R90 = 0.95
+HR = 3.0
+
+[curve.LCID]
+eps = [0.0, 0.002, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 0.8, 1.0]
+sig = [500.0, 564.8269, 663.0856, 720.0951, 807.3025, 881.9774, 929.2012, 964.3432, 1016.2558, 1085.7925, 1154.0592, 1187.9776]
+
+[curve.FLD]
+e2 = [-0.3, -0.2, -0.1, 0.0, 0.1, 0.2, 0.3]
+e1 = [0.5084, 0.4084, 0.3084, 0.2084, 0.2448, 0.2812, 0.3176]
+
+[thermal]
+TC = 50.0
+HC = 470.0
+
+[expansion]
+ALPHA = 1.2e-5
+
+[props]
+RM = 800.0
+A = 15.0
+N = 0.13
+K = 1187.8
+
+[contact]
+FS = 0.12
+FD = 0.096
+
+[damping]
+ZETA = 0.02
+
+[cad]
+category = "판재"
+alias = ["DP780", "SPFC780DP"]
+
+[source]
+kind = "규격"
+refs = ["WAS2017"]
+estimated = ["N", "R00", "R45", "R90", "curve.LCID", "M", "curve.FLD", "FS", "FD", "ZETA"]
+note = "SIGY·RM 은 WorldAutoSteel AHSS 지침 V6 표 1.B-2 최솟값. n·r·연신은 가정. 경화 곡선은 추정: n 에서 Hollomon K = Rm·(e/n)^n (목 조건 Considère), Swift σ = K(ε0+εp)^n, ε0 = (SIGY/K)^(1/n) 로 SIGY 에서 시작. K = 1188 MPa, n = 0.13. M = 6 는 Barlat 지수 관례값(BCC 6, FCC 8) [Barlat1989]. FLD 는 Keeler–Brazier 식 추정 [Keeler1977]: t = 1.0 mm 기준 FLC0 = (23.3 + 14.13 t)·n/0.21 % → 로그 0.208, 두께가 다르면 다시 계산. 모양은 왼쪽 e1 = FLC0 − e2, 오른쪽 기울기 tan20°. 마찰 FS·FD·감쇠 ZETA 는 가정(윤활 접촉·사용 응력 수준 대표값). "
+condition = "실온, 준정적, 압연 방향 0° 기준"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"

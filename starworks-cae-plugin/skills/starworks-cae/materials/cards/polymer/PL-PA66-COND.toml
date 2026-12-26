@@ -1,0 +1,46 @@
+id = "PL-PA66-COND"
+name = "나일론 PA66 (습윤 평형)"
+model = "MAT_024"
+units = "mm-t-s-N-MPa"
+status = "문헌값"
+confidential = false
+
+[params]
+RO = 1.14e-9
+E = 1600.0
+PR = 0.4
+SIGY = 55.0
+ETAN = 32.0
+
+[thermal]
+TC = 0.25
+HC = 1500.0
+
+[expansion]
+ALPHA = 7.999999999999999e-5
+
+[props]
+RM = 55.0
+A = 150.0
+HDT = 70.0
+
+[contact]
+FS = 0.3
+FD = 0.25
+
+[damping]
+ZETA = 0.05
+
+[cad]
+category = "플라스틱"
+alias = ["PA66 conditioned"]
+
+[source]
+kind = "문헌"
+refs = ["Osswald2006", "Domininghaus2012"]
+estimated = ["ETAN", "FS", "FD", "ZETA"]
+note = "대표값(여러 등급 범위의 가운데) [Osswald2006][Domininghaus2012] — 같은 이름도 등급·습도·온도·성형 방향에 따라 ±30% 다름, 해석 전 실제 등급 TDS 로 바꿀 것(스킬 sojae-mulseong-fit). ETAN = E/50 은 추정(항복 뒤 거의 평평). SIGY = 인장 항복(취성은 파단) 강도. HDT(℃, 1.8 MPa) 참고. 마찰 FS·FD·감쇠 ZETA 는 가정(윤활 접촉·사용 응력 수준 대표값). "
+condition = "실온 23 ℃, 준정적"
+
+[history]
+"2026-12-25" = "첫 카드 (기본 소재 목록, 소재 물성 스레드)"
