@@ -5,7 +5,7 @@ Run Starworks solvers inside an AI chat: heat transfer and resin cure, composite
 AI 대화 안에서 스타웍스 솔버를 돌립니다. 열전달·수지 경화, 복합재 적층판 손상, RTM·인퓨전 수지 채움, 비선형 구조, 양해법 등. AI 는 자기가 짠 코드가 아니라 꾸러미 안의 솔버와 소재 카드로 풉니다.
 
 ## Install / 설치 (한 번)
-1. Download / 받기: [starworks-cae-0.4.0.zip](https://github.com/starworks-korea/star-cad-craft/raw/main/cae-skill/starworks-cae-0.4.0.zip) (12 MB, do not unzip / 압축 풀지 않음)
+1. Download / 받기: [starworks-cae-0.5.0.zip](https://github.com/starworks-korea/star-cad-craft/raw/main/cae-skill/starworks-cae-0.5.0.zip) (13 MB, do not unzip / 압축 풀지 않음)
 2. claude.ai → Settings → turn on "Code execution and file creation" / 설정에서 「코드 실행 및 파일 만들기」 켜기
 3. Settings → Skills → Upload skill → choose the zip / 설정 「스킬」에서 「스킬 올리기」로 파일 올리기
 
@@ -13,6 +13,7 @@ AI 대화 안에서 스타웍스 솔버를 돌립니다. 열전달·수지 경�
 In a new chat / 새 대화에서:
 - `starworks-cae 로 열전달 예제 nafems-t3 를 풀고 그림으로 보여줘`
 - `복합소재 적층판 인장 해석해줘`
+- (STEP 파일을 붙이고) `이 부품 아랫면을 150도로 두고 윗면은 공기 대류로 열전달 해석해줘`
 
 ## What is inside / 들어 있는 것
 - Solver programs for Linux x86-64 (they run in the AI's cloud sandbox; nothing is installed on your computer) / 리눅스용 솔버 실행 파일(AI 쪽 클라우드에서 돕니다. 내 컴퓨터에 설치하는 것은 없습니다)
@@ -21,7 +22,7 @@ In a new chat / 새 대화에서:
 
 ## Limits / 한계
 - Works where the AI can run Linux programs (claude.ai web chats). Not on macOS local sessions or Gemini. / AI 가 리눅스 프로그램을 돌릴 수 있는 곳(claude.ai 웹 대화)에서 됩니다. 맥 로컬 실행·Gemini 는 안 됩니다.
-- No STEP/STL import yet: simple shapes by dimensions, or an existing mesh. / 아직 STEP·STL 을 읽지 못합니다. 치수로 말하는 단순 형상이나 이미 있는 격자로 풉니다.
+- STEP (.step/.stp) solids are read, meshed and their faces picked by words ("bottom face at 150 ℃"); heat transfer uses this mesh directly. Separate bodies are not joined; no IGES/STL. / STEP 솔리드를 읽어 격자로 나누고 "아랫면 150도"처럼 말로 면을 골라 조건을 겁니다(열전달에 바로 연결). 몸체 사이 이음, IGES·STL 은 아직 없습니다.
 
 ## Verification / 검증
 Results are computed values that no person has checked. Need an analysis verified? Starworks compares it with physical tests and corrects the model (paid).
