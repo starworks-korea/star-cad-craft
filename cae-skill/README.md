@@ -5,7 +5,7 @@ Run Starworks solvers inside an AI chat: heat transfer and resin cure, composite
 AI 대화 안에서 스타웍스 솔버를 돌립니다. 열전달·수지 경화, 복합재 적층판 손상, RTM·인퓨전 수지 채움, 비선형 구조, 양해법 등. AI 는 자기가 짠 코드가 아니라 꾸러미 안의 솔버와 소재 카드로 풉니다.
 
 ## Install / 설치 (한 번)
-1. Download / 받기: [starworks-cae-0.5.0.zip](https://github.com/starworks-korea/star-cad-craft/raw/main/cae-skill/starworks-cae-0.5.0.zip) (13 MB, do not unzip / 압축 풀지 않음)
+1. Download / 받기: [starworks-cae-0.6.0.zip](https://github.com/starworks-korea/star-cad-craft/raw/main/cae-skill/starworks-cae-0.6.0.zip) (13 MB, do not unzip / 압축 풀지 않음)
 2. claude.ai → Settings → Capabilities → turn on "Create and edit files" (older name: "Code execution and file creation") / 설정 「기능」에서 "파일 만들기 및 편집"(옛 이름 "코드 실행 및 파일 만들기") 켜기
 3. Click **Plugins** in the sidebar (or open claude.ai/plugins) → **Add** → **Upload plugin** → choose the zip. It then shows under "Your plugins". / 왼쪽 「플러그인」(또는 claude.ai/plugins) → 「추가」 → 「플러그인 업로드」로 파일 올리기. 올라가면 「내 플러그인」에 보입니다.
    - Older layout: Customize → Skills → "+" → Create skill → Upload a skill. / 옛 화면: Customize → Skills → "+" → Upload a skill.
@@ -16,6 +16,7 @@ In a new chat / 새 대화에서:
 - `starworks-cae 로 열전달 예제 nafems-t3 를 풀고 그림으로 보여줘`
 - `복합소재 적층판 인장 해석해줘`
 - (STEP 파일을 붙이고) `이 부품 아랫면을 150도로 두고 윗면은 공기 대류로 열전달 해석해줘`
+- `두께 0.5 mm 판을 지름 16 mm 펀치로 블랭킹(타발)하는 해석 해줘, 틈새 5%` (10~20분 걸립니다)
 
 ## What is inside / 들어 있는 것
 - Solver programs for Linux x86-64 (they run in the AI's cloud sandbox; nothing is installed on your computer) / 리눅스용 솔버 실행 파일(AI 쪽 클라우드에서 돕니다. 내 컴퓨터에 설치하는 것은 없습니다)
@@ -25,6 +26,7 @@ In a new chat / 새 대화에서:
 ## Limits / 한계
 - Works where the AI can run Linux programs (claude.ai web chats). Not on macOS local sessions or Gemini. / AI 가 리눅스 프로그램을 돌릴 수 있는 곳(claude.ai 웹 대화)에서 됩니다. 맥 로컬 실행·Gemini 는 안 됩니다.
 - STEP (.step/.stp) solids are read, meshed and their faces picked by words ("bottom face at 150 ℃"); heat transfer uses this mesh directly. Separate bodies are not joined; no IGES/STL. / STEP 솔리드를 읽어 격자로 나누고 "아랫면 150도"처럼 말로 면을 골라 조건을 겁니다(열전달에 바로 연결). 몸체 사이 이음, IGES·STL 은 아직 없습니다.
+- Circular blanking (`swblank`): punch force and rollover are calculated; sheared / fracture length and burr are printed as "검증 전 참고값" (not yet validated), and anything outside the validated case (TS275 0.5 mm, Ø16, clearance 3·5 %) is marked "검증 범위 밖". / 원형 블랭킹: 펀치 하중·처짐은 계산값, 전단면·파단면·버는 "검증 전 참고값"으로 표시됩니다.
 
 ## Verification / 검증
 Results are computed values that no person has checked. Need an analysis verified? Starworks compares it with physical tests and corrects the model (paid).
