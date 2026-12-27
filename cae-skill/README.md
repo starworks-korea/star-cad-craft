@@ -5,7 +5,7 @@ Run Starworks solvers inside an AI chat: heat transfer and resin cure, composite
 AI 대화 안에서 스타웍스 솔버를 돌립니다. 열전달·수지 경화, 복합재 적층판 손상, RTM·인퓨전 수지 채움, 비선형 구조, 양해법 등. AI 는 자기가 짠 코드가 아니라 꾸러미 안의 솔버와 소재 카드로 풉니다.
 
 ## Install / 설치 (한 번)
-1. Download / 받기: [starworks-cae-0.7.0.zip](https://github.com/starworks-korea/star-cad-craft/raw/main/cae-skill/starworks-cae-0.7.0.zip) (17 MB, do not unzip / 압축 풀지 않음)
+1. Download / 받기: [starworks-cae-0.8.0.zip](https://github.com/starworks-korea/star-cad-craft/raw/main/cae-skill/starworks-cae-0.8.0.zip) (17 MB, do not unzip / 압축 풀지 않음)
 2. claude.ai → Settings → Capabilities → turn on "Create and edit files" (older name: "Code execution and file creation") / 설정 「기능」에서 "파일 만들기 및 편집"(옛 이름 "코드 실행 및 파일 만들기") 켜기
 3. Click **Plugins** in the sidebar (or open claude.ai/plugins) → **Add** → **Upload plugin** → choose the zip. It then shows under "Your plugins". / 왼쪽 「플러그인」(또는 claude.ai/plugins) → 「추가」 → 「플러그인 업로드」로 파일 올리기. 올라가면 「내 플러그인」에 보입니다.
    - Older layout: Customize → Skills → "+" → Create skill → Upload a skill. / 옛 화면: Customize → Skills → "+" → Upload a skill.
