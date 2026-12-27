@@ -1,4 +1,7 @@
 # Changelog
+## 0.1.8
+- Analysis results become files next to the model: after `fem solve` the CAD's summary (max displacement / stress with node and x,y,z), node table (CSV), solver input (.inp) and ParaView result (.vtu) are written to `<name>_results/` beside the .swcad, and `result.json` lists them (`out`). Files saved by commands (`fem vtu`, `fem video`, `export`) go there too instead of the Downloads folder. / 해석 결과(요약·절점 표·.inp·.vtu·영상)를 .swcad 옆 `<이름>_results/` 폴더에 바로 씁니다.
+- Runs continue instead of restarting: the "Run this file" command still redraws from the start; saves let the CAD continue from the changed line. / 저장하면 바뀐 줄부터 이어서, "이 파일 실행"은 처음부터.
 
 ## 0.1.7
 - Opening a folder no longer starts with an old model: the 3D view starts empty, and runs whichever .swcad is saved or written last (also files written by AI tools), so a new task can simply use a new file.

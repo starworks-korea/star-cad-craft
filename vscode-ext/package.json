@@ -2,7 +2,7 @@
   "name": "star-cad-craft",
   "displayName": "Star CAD Craft — Code Modeling",
   "description": "Model 3D parts as code (.swcad) and see Star CAD Craft redraw them live beside the editor. Works with Claude Code, Codex, Gemini CLI or any AI that edits files.",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "publisher": "starworks-korea",
   "icon": "media/icon.png",
   "license": "MIT",
